@@ -160,21 +160,10 @@ export function getCachedProductById(id: string): Product | null {
 
 export function shouldOptimizeImage(src?: string | null): boolean {
   if (!src) return false;
-  if (src.startsWith('/')) return true;
-  try {
-    const parsed = new URL(src);
-    if (parsed.hostname === 'images.unsplash.com') return true;
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    if (supabaseUrl) {
-      const sbHost = new URL(supabaseUrl).hostname;
-      if (parsed.hostname === sbHost && parsed.pathname.startsWith('/storage/v1/object/public/')) {
-        return true;
-      }
-    }
-  } catch {
-    return false;
-  }
-  return false;
+  // Only route local app assets through Next.js's server-side /_next/image
+  // optimizer. Remote Supabase Storage (.webp) and Unsplash CDN images load
+  // directly in the browser so slow upstream servers do not trigger 504 timeouts.
+  return src.startsWith('/');
 }
 
 export async function fetchHomeProductsClient(): Promise<Product[]> {

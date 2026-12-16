@@ -175,6 +175,7 @@ function ProductDetailContent() {
   const loading = Boolean(id) && loadedId !== id && !product;
   const [quantity, setQuantity] = useState(1);
   const [addedToast, setAddedToast] = useState(false);
+  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
 
   useEffect(() => {
     if (!id) return;
@@ -314,7 +315,7 @@ function ProductDetailContent() {
                 {language === 'bn' ? `${discountPercent}% ছাড়` : `${discountPercent}% OFF`}
               </span>
             )}
-            {product.imageUrl ? (
+            {product.imageUrl && failedImageUrl !== product.imageUrl ? (
               <Image
                 src={product.imageUrl}
                 alt={name}
@@ -322,6 +323,7 @@ function ProductDetailContent() {
                 sizes="(max-width: 768px) 100vw, 50vw"
                 priority
                 unoptimized={!shouldOptimizeImage(product.imageUrl)}
+                onError={() => setFailedImageUrl(product.imageUrl ?? null)}
                 className="object-cover"
               />
             ) : (

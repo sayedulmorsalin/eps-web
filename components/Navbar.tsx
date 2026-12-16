@@ -63,9 +63,9 @@ export const Navbar = () => {
         <div className="flex items-center justify-between h-14 sm:h-20 gap-2 sm:gap-4">
           {/* EPSR Logo */}
           <Link href="/" className="flex items-center gap-2 sm:gap-3 shrink-0 group">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl overflow-hidden shadow-sm group-hover:scale-105 transition border border-[#F48721]/30">
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white overflow-hidden shadow-sm group-hover:scale-105 transition border border-[#F48721]/30">
               <img
-                src="/epsr-icon.svg"
+                src="/epsr-icon.png"
                 alt="EPSR"
                 className="w-full h-full object-cover"
               />

@@ -37,8 +37,8 @@ function LoginContent() {
     <div className="min-h-[70vh] flex items-center justify-center px-3 sm:px-4 py-8 sm:py-12">
       <div className="w-full max-w-md bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-gray-100 shadow-xl space-y-5 sm:space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-2xl overflow-hidden mx-auto shadow-md border border-[#F48721]/30">
-            <img src="/epsr-icon.svg" alt="EPSR" className="w-full h-full object-cover" />
+          <div className="w-14 h-14 rounded-2xl bg-white overflow-hidden mx-auto shadow-md border border-[#F48721]/30">
+            <img src="/epsr-icon.png" alt="EPSR" className="w-full h-full object-cover" />
           </div>
           <h2 className="text-2xl font-black text-[#221E1F]">লগইন করুন</h2>
           <p className="text-xs text-gray-500">

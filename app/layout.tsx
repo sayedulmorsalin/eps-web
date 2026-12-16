@@ -16,13 +16,25 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: 'EPSR — Easy Product Service Rajshahi | রাজশাহীর অনলাইন গ্রোসারি ও সুপারশপ',
   description:
     'EPSR (Easy Product Service Rajshahi) — রাজশাহীর সেরা অনলাইন গ্রোসারি শপ। তাজা শাকসবজি, চাল-ডাল, সয়াবিন ও সরিষার তেল, ডিম, খাঁটি দুধ, মাছ-মাংস ও নিত্যপ্রয়োজনীয় মুদি পণ্য সরাসরি আপনার বাসায় ৬০ মিনিটে হোম ডেলিভারি। ক্যাশ অন ডেলিভারি সুবিধা।',
   icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
-    apple: '/epsr-icon.svg',
+    icon: '/favicon-32x32.png',
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
+  openGraph: {
+    title: 'EPSR — Easy Product Service Rajshahi',
+    description:
+      'রাজশাহীর সেরা অনলাইন গ্রোসারি ও সুপারশপ — তাজা ও খাঁটি নিত্যপণ্য দ্রুত হোম ডেলিভারি।',
+    images: ['/epsr-logo.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'EPSR — Easy Product Service Rajshahi',
+    images: ['/epsr-logo.jpg'],
   },
 };
 

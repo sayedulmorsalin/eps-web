@@ -14,8 +14,8 @@ export const Footer = () => {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           {/* Compact Brand */}
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#F48721] flex items-center justify-center text-white text-base shrink-0">
-              🌾
+            <div className="w-8 h-8 rounded-lg bg-white overflow-hidden shrink-0">
+              <img src="/epsr-icon.png" alt="EPSR" className="w-full h-full object-cover" />
             </div>
             <div>
               <span className="font-black text-base text-white tracking-tight">EPSR</span>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Eggs &amp; Dairy">
+  <defs>
+    <radialGradient id="e-sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10182A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10182A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="e-milk" x1="10%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <radialGradient id="e-egg1" cx="35%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="52%" stop-color="#FED7AA"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </radialGradient>
+    <radialGradient id="e-egg2" cx="35%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="32" cy="56.5" rx="22" ry="3.5" fill="url(#e-sh)"/>
+
+  <!-- Glass Milk Bottle (left-back) -->
+  <rect x="20.2" y="8.5" width="9.6" height="4.5" rx="1.6" fill="#109487"/>
+  <path d="M21.4 13h7.2l1.2 8.2c3.2 2.2 4.7 5 4.7 9.4V49c0 2.6-2 4.6-4.6 4.6H20.1c-2.6 0-4.6-2-4.6-4.6V30.6c0-4.4 1.5-7.2 4.7-9.4l1.2-8.2z" fill="url(#e-milk)" stroke="#94A3B8" stroke-width="0.6"/>
+  <rect x="17" y="30.5" width="16" height="11" rx="2" fill="#109487"/>
+  <path d="M25 32.8c1.7 2 2.6 3.3 2.6 4.6a2.6 2.6 0 0 1-5.2 0c0-1.3.9-2.6 2.6-4.6z" fill="#FFFFFF"/>
+  <path d="M18.8 24.5c-1 1.6-1.4 3.4-1.4 6v14" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Farm Fresh Eggs Tray & Two Eggs (right-front) -->
+  <ellipse cx="41.5" cy="51.5" rx="14.5" ry="4" fill="#E6F7F5" stroke="#109487" stroke-width="0.7"/>
+  <!-- Back egg -->
+  <g transform="rotate(-12 37 40)">
+    <ellipse cx="37" cy="40" rx="7" ry="9.4" fill="url(#e-egg2)" stroke="#B45309" stroke-width="0.5"/>
+    <ellipse cx="34.8" cy="36" rx="1.6" ry="3" transform="rotate(-18 34.8 36)" fill="#FFFFFF" opacity="0.78"/>
+  </g>
+  <!-- Front brown egg -->
+  <g transform="rotate(14 45.5 42.5)">
+    <ellipse cx="45.5" cy="42.5" rx="7.2" ry="9.6" fill="url(#e-egg1)" stroke="#9A3412" stroke-width="0.5"/>
+    <ellipse cx="43.3" cy="38.2" rx="1.7" ry="3.1" transform="rotate(-18 43.3 38.2)" fill="#FFFFFF" opacity="0.72"/>
+  </g>
+</svg>

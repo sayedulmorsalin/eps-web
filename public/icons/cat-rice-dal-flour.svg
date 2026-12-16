@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Rice, Dal &amp; Flour">
+  <defs>
+    <radialGradient id="r-sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10182A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10182A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="r-sack" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="55%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <radialGradient id="r-rice" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </radialGradient>
+    <linearGradient id="r-flour" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#E5E7EB"/>
+    </linearGradient>
+    <linearGradient id="r-bowl" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="45%" stop-color="#109487"/>
+      <stop offset="100%" stop-color="#0F5F57"/>
+    </linearGradient>
+    <radialGradient id="r-dal" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="55%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="32" cy="56.5" rx="22" ry="3.5" fill="url(#r-sh)"/>
+
+  <!-- Open Rice Burlap Sack (left-back) -->
+  <ellipse cx="24" cy="21" rx="11.5" ry="6.5" fill="url(#r-rice)"/>
+  <path d="M12.5 22c0-2.2 23-2.2 23 0l1.8 18.5c.3 3.2-2.2 5.5-5.5 5.5H16.2c-3.3 0-5.8-2.3-5.5-5.5L12.5 22z" fill="url(#r-sack)" stroke="#78350F" stroke-width="0.6"/>
+  <!-- Rolled burlap rim -->
+  <rect x="11.2" y="20.5" width="25.6" height="4.2" rx="2.1" fill="#FDE68A" stroke="#92400E" stroke-width="0.6"/>
+  <!-- Rice grain accents -->
+  <ellipse cx="21" cy="18.5" rx="1.6" ry="0.9" transform="rotate(-15 21 18.5)" fill="#E2E8F0"/>
+  <ellipse cx="26" cy="17.8" rx="1.6" ry="0.9" transform="rotate(20 26 17.8)" fill="#E2E8F0"/>
+  <ellipse cx="23.5" cy="19.6" rx="1.5" ry="0.8" fill="#CBD5E1"/>
+
+  <!-- Atta / Flour Pouch (right-back) -->
+  <path d="M36 15.5l13-1.5 2.5 27.5-15.5 1.5V15.5z" fill="url(#r-flour)" stroke="#CBD5E1" stroke-width="0.7"/>
+  <path d="M36 15.5h13v4.2H36z" fill="#109487"/>
+  <circle cx="43.5" cy="28.5" r="4.2" fill="#FEF3C7" stroke="#D97706" stroke-width="0.6"/>
+  <path d="M43.5 25.6v5.8m0-4.2l-1.5-1m1.5 2.4l1.5-1" stroke="#B45309" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- Masoor Dal Bowl foreground -->
+  <ellipse cx="36" cy="40.5" rx="14.5" ry="6" fill="url(#r-dal)"/>
+  <circle cx="31.5" cy="39" r="1.1" fill="#FED7AA"/>
+  <circle cx="36" cy="38.2" r="1.2" fill="#C2410C"/>
+  <circle cx="40.5" cy="39.5" r="1.1" fill="#FED7AA"/>
+  <circle cx="34" cy="40.4" r="1" fill="#FFEDD5"/>
+  <path d="M21 41.5c0 8.2 6.5 13.5 15 13.5s15-5.3 15-13.5H21z" fill="url(#r-bowl)"/>
+  <rect x="20" y="39.8" width="32" height="3.2" rx="1.6" fill="#5EEAD4" stroke="#0F766E" stroke-width="0.5"/>
+  <path d="M26 48.5c4.5 1.8 11.5 2.2 18.5 0" stroke="#99F6E4" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+</svg>

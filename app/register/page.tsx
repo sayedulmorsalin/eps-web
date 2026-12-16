@@ -2,6 +2,7 @@
 
 import React, { Suspense, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import { Lock, Mail, User as UserIcon, Phone, Loader2 } from 'lucide-react';
@@ -43,7 +44,7 @@ function RegisterContent() {
       <div className="w-full max-w-md bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-gray-100 shadow-xl space-y-5 sm:space-y-6">
         <div className="text-center space-y-2">
           <div className="w-14 h-14 rounded-2xl bg-white overflow-hidden mx-auto shadow-md border border-[#109487]/30">
-            <img src="/epsr-icon.png" alt="EPSR" className="w-full h-full object-cover" />
+            <Image src="/epsr-icon.png" alt="EPSR" width={56} height={56} className="w-full h-full object-cover" />
           </div>
           <h2 className="text-2xl font-black text-[#10182A]">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
           <p className="text-xs text-gray-500">

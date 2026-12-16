@@ -8,14 +8,70 @@ export interface CategoryItem {
   icon?: string;
 }
 
+export interface StoreBanner {
+  id: string;
+  title?: string;
+  imageUrl: string;
+  linkUrl?: string;
+  sortOrder: number;
+}
+
+export interface SupabaseBannerRow {
+  id: string;
+  title?: string | null;
+  image_url: string;
+  link_url?: string | null;
+  sort_order?: number | null;
+}
+
+export const BANNER_COLUMNS = 'id,title,image_url,link_url,sort_order';
+
+export function mapBannerRow(row: SupabaseBannerRow): StoreBanner {
+  return {
+    id: row.id,
+    title: row.title || undefined,
+    imageUrl: row.image_url,
+    linkUrl: row.link_url || undefined,
+    sortOrder: Number(row.sort_order ?? 0),
+  };
+}
+
 export const EPSR_CATEGORIES: CategoryItem[] = [
-  { id: '1', nameEn: 'Fresh Vegetables', nameBn: 'তাজা শাকসবজি', icon: '🥦' },
-  { id: '2', nameEn: 'Rice & Lentils', nameBn: 'চাল ও ডাল', icon: '🌾' },
-  { id: '3', nameEn: 'Cooking Oil & Ghee', nameBn: 'তেল ও ঘি', icon: '🫙' },
-  { id: '4', nameEn: 'Eggs & Dairy', nameBn: 'ডিম ও দুধ', icon: '🥚' },
-  { id: '5', nameEn: 'Fish & Meat', nameBn: 'মাছ ও মাংস', icon: '🥩' },
-  { id: '6', nameEn: 'Spices & Masala', nameBn: 'মসলা ও লবণ', icon: '🌶️' },
+  { id: '1', nameEn: 'Fresh Vegetables', nameBn: 'তাজা শাকসবজি', icon: '/icons/cat-vegetables.svg' },
+  { id: '2', nameEn: 'Rice & Lentils', nameBn: 'চাল ও ডাল', icon: '/icons/cat-rice-dal-flour.svg' },
+  { id: '3', nameEn: 'Cooking Oil & Ghee', nameBn: 'তেল ও ঘি', icon: '/icons/cat-oil-ghee.svg' },
+  { id: '4', nameEn: 'Eggs & Dairy', nameBn: 'ডিম ও দুধ', icon: '/icons/cat-eggs-dairy.svg' },
+  { id: '5', nameEn: 'Fish & Meat', nameBn: 'মাছ ও মাংস', icon: '/icons/cat-fish-meat.svg' },
+  { id: '6', nameEn: 'Spices & Masala', nameBn: 'মসলা ও লবণ', icon: '/icons/cat-spices.svg' },
 ];
+
+export const ALL_GROCERIES_ICON = '/icons/essential-daily-groceries.svg';
+
+export function getCategoryIconSrc(cat: Pick<CategoryItem, 'id' | 'nameEn' | 'nameBn' | 'icon'>): string {
+  if (cat.icon && cat.icon.startsWith('/')) {
+    return cat.icon;
+  }
+  const text = `${cat.id} ${cat.nameEn} ${cat.nameBn}`.toLowerCase();
+  if (cat.id === '1' || text.includes('veg') || text.includes('fruit') || text.includes('সবজি')) {
+    return '/icons/cat-vegetables.svg';
+  }
+  if (cat.id === '2' || text.includes('rice') || text.includes('dal') || text.includes('flour') || text.includes('চাল') || text.includes('ডাল')) {
+    return '/icons/cat-rice-dal-flour.svg';
+  }
+  if (cat.id === '3' || text.includes('oil') || text.includes('ghee') || text.includes('তেল') || text.includes('ঘি')) {
+    return '/icons/cat-oil-ghee.svg';
+  }
+  if (cat.id === '4' || text.includes('egg') || text.includes('dairy') || text.includes('milk') || text.includes('ডিম') || text.includes('দুধ')) {
+    return '/icons/cat-eggs-dairy.svg';
+  }
+  if (cat.id === '5' || text.includes('fish') || text.includes('meat') || text.includes('মাছ') || text.includes('মাংস')) {
+    return '/icons/cat-fish-meat.svg';
+  }
+  if (cat.id === '6' || text.includes('spice') || text.includes('masala') || text.includes('মসলা')) {
+    return '/icons/cat-spices.svg';
+  }
+  return ALL_GROCERIES_ICON;
+}
 
 export const PRODUCT_CARD_COLUMNS =
   'id,vendor_id,category_id,name_en,name_bn,price,discounted_price,stock_count,unit,image_url,avg_rating,total_reviews';
@@ -67,12 +123,15 @@ const MEMORY_CACHE_TTL_MS = 60 * 1000;
 const SESSION_HOME_KEY = 'epsr_home_products_cache_v1';
 const SESSION_CATEGORIES_KEY = 'epsr_categories_cache_v1';
 const SESSION_PRODUCTS_MAP_KEY = 'epsr_products_by_id_v1';
+const SESSION_BANNERS_KEY = 'epsr_home_banners_cache_v1';
 
 const productListCache = new Map<string, CacheEntry<Product[]>>();
 const productByIdCache = new Map<string, CacheEntry<Product>>();
 const inFlightList = new Map<string, Promise<Product[]>>();
 let categoriesCache: CacheEntry<CategoryItem[]> | null = null;
 let inFlightCategories: Promise<CategoryItem[]> | null = null;
+let bannersCache: CacheEntry<StoreBanner[]> | null = null;
+let inFlightBanners: Promise<StoreBanner[]> | null = null;
 
 function readSessionCache<T>(key: string): CacheEntry<T> | null {
   if (typeof window === 'undefined') return null;
@@ -237,7 +296,7 @@ export async function fetchFilteredProductsClient(options: ProductQueryOptions):
       query = query.order('created_at', { ascending: false });
     }
 
-    const { data, error } = await query;
+    const { data, error } = await query.limit(60);
     if (error) throw error;
 
     const mapped = ((data || []) as SupabaseProductRow[]).map(mapProductRow);
@@ -251,6 +310,12 @@ export async function fetchFilteredProductsClient(options: ProductQueryOptions):
   } finally {
     inFlightList.delete(cacheKey);
   }
+}
+
+export function seedCategories(categories: CategoryItem[]): void {
+  if (!categories.length) return;
+  categoriesCache = { data: categories, timestamp: Date.now() };
+  writeSessionCache(SESSION_CATEGORIES_KEY, categories);
 }
 
 export function getInstantCategories(): { categories: CategoryItem[]; fresh: boolean } {
@@ -297,5 +362,59 @@ export async function fetchCategoriesClient(): Promise<CategoryItem[]> {
     return await inFlightCategories;
   } finally {
     inFlightCategories = null;
+  }
+}
+
+export function seedHomeBanners(banners: StoreBanner[]): void {
+  bannersCache = { data: banners, timestamp: Date.now() };
+  writeSessionCache(SESSION_BANNERS_KEY, banners);
+}
+
+export function getInstantHomeBanners(): { banners: StoreBanner[]; fresh: boolean } {
+  if (bannersCache) {
+    return {
+      banners: bannersCache.data,
+      fresh: isCacheFresh(bannersCache.timestamp, 2 * 60 * 1000),
+    };
+  }
+  const sess = readSessionCache<StoreBanner[]>(SESSION_BANNERS_KEY);
+  if (sess) {
+    bannersCache = sess;
+    return {
+      banners: sess.data,
+      fresh: isCacheFresh(sess.timestamp, 2 * 60 * 1000),
+    };
+  }
+  return { banners: [], fresh: false };
+}
+
+export async function fetchActiveBannersClient(): Promise<StoreBanner[]> {
+  if (inFlightBanners) return inFlightBanners;
+
+  inFlightBanners = (async () => {
+    if (!(await ensureSupabaseConfig())) return bannersCache?.data || [];
+    const supabase = getSupabaseClient();
+    const { data, error } = await supabase
+      .from('banners')
+      .select(BANNER_COLUMNS)
+      .eq('is_active', true)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false });
+
+    if (error || !Array.isArray(data)) {
+      return bannersCache?.data || [];
+    }
+
+    const mapped = (data as SupabaseBannerRow[])
+      .map(mapBannerRow)
+      .filter((b) => Boolean(b.imageUrl && b.imageUrl.trim().length > 0));
+    seedHomeBanners(mapped);
+    return mapped;
+  })();
+
+  try {
+    return await inFlightBanners;
+  } finally {
+    inFlightBanners = null;
   }
 }

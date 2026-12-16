@@ -2,8 +2,10 @@ import type { NextConfig } from "next";
 
 const supabasePattern = (() => {
   try {
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
-      const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
+    const rawUrl =
+      process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+    if (rawUrl) {
+      const url = new URL(rawUrl);
       return [
         {
           protocol: url.protocol.replace(":", "") as "https" | "http",

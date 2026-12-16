@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Fish &amp; Meat">
+  <defs>
+    <radialGradient id="f-sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10182A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10182A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="f-body" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="45%" stop-color="#94A3B8"/>
+      <stop offset="85%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="f-meat" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#FCA5A5"/>
+      <stop offset="35%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="32" cy="56.5" rx="22" ry="3.5" fill="url(#f-sh)"/>
+
+  <!-- Fresh Silver-Teal River Fish (back-top) -->
+  <g transform="rotate(-16 32 26)">
+    <!-- Dorsal & Tail Fins -->
+    <path d="M27 17l5-4.5 6 4.5zM47 26l8.5-6v12L47 26z" fill="#109487"/>
+    <!-- Fish Body -->
+    <path d="M10 26c6.5-8 25-9 38 0-13 9-31.5 8-38 0z" fill="url(#f-body)" stroke="#334155" stroke-width="0.6"/>
+    <path d="M23 22c-1.5 2.5-1.5 5.5 0 8" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="17" cy="24.5" r="1.7" fill="#10182A"/>
+    <circle cx="16.5" cy="24" r="0.6" fill="#FFFFFF"/>
+    <path d="M26 23.5c4-.8 8-.8 12 0" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+  </g>
+
+  <!-- Fresh Marbled Meat Steak / Cut (front-right) -->
+  <path d="M22 42c0-7.5 11.5-12 20-10.5 7.5 1.3 10.5 7 9.5 12.2-1 5.4-7.5 8.8-15.5 8.8-8.2 0-14-4.2-14-10.5z" fill="#FEE2E2" stroke="#991B1B" stroke-width="0.8"/>
+  <path d="M25 42c0-5.8 9.2-9.5 16.2-8.2 5.8 1 8.2 5.4 7.4 9.5-.8 4.2-6 6.8-12.5 6.8-6.4 0-11.1-3.3-11.1-8.1z" fill="url(#f-meat)"/>
+  <!-- Ivory fat marbling -->
+  <path d="M30 39.5c3 1 5.5 3.5 7 6.5M37 36.5c2 1.2 4 2.8 5.2 4.8" stroke="#FEE2E2" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="43" cy="44" r="2.2" fill="#FFFBEB"/>
+</svg>

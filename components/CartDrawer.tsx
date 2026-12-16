@@ -76,7 +76,7 @@ export const CartDrawer = () => {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        '🍯'
+                        '🌾'
                       )}
                     </div>
 
@@ -131,7 +131,7 @@ export const CartDrawer = () => {
 
           {/* Footer Checkout Summary */}
           {items.length > 0 && (
-            <div className="p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-gray-100 bg-[#FFFDF9] space-y-2.5">
+            <div className="p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-gray-100 bg-[#F4F8F7] space-y-2.5">
               <div className="flex items-center justify-between text-xs text-gray-600">
                 <span>{t('subtotal')}</span>
                 <span className="font-bold text-gray-900">৳{subtotal.toFixed(0)}</span>

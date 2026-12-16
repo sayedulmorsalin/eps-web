@@ -14,7 +14,9 @@ export async function GET() {
     },
     {
       headers: {
-        'Cache-Control': 'no-store, max-age=0',
+        // These are public anon credentials; short CDN/browser caching avoids
+        // repeated waterfall hits on reloads when build-time env was omitted.
+        'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
       },
     }
   );

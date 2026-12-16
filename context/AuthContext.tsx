@@ -97,37 +97,45 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return;
         }
 
+        const hasCookieOrToken =
+          typeof document !== 'undefined' &&
+          (document.cookie.includes('sb-') || Boolean(localStorage.getItem('epsr_token')));
+
         const supabase = getSupabaseClient();
-        try {
-          const {
-            data: { session },
-          } = await supabase.auth.getSession();
-          if (!active) return;
-          setSupabaseSession(session);
-          setSupabaseUser(session?.user ?? null);
-          if (session?.access_token) {
-            setToken(session.access_token);
-            try {
-              localStorage.setItem('epsr_token', session.access_token);
-            } catch {}
-            if (session.user) {
-              const profile = await fetchProfile(session.user.id, session.user.email);
-              const userData: User = profile || {
-                id: session.user.id,
-                name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'User',
-                email: session.user.email || '',
-                phone: session.user.user_metadata?.phone,
-                role: session.user.user_metadata?.role || 'customer',
-              };
-              if (!active) return;
-              setUser(userData);
+        if (hasCookieOrToken) {
+          try {
+            const {
+              data: { session },
+            } = await supabase.auth.getSession();
+            if (!active) return;
+            setSupabaseSession(session);
+            setSupabaseUser(session?.user ?? null);
+            if (session?.access_token) {
+              setToken(session.access_token);
               try {
-                localStorage.setItem('epsr_user', JSON.stringify(userData));
+                localStorage.setItem('epsr_token', session.access_token);
               } catch {}
+              if (session.user) {
+                const profile = await fetchProfile(session.user.id, session.user.email);
+                const userData: User = profile || {
+                  id: session.user.id,
+                  name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'User',
+                  email: session.user.email || '',
+                  phone: session.user.user_metadata?.phone,
+                  role: session.user.user_metadata?.role || 'customer',
+                };
+                if (!active) return;
+                setUser(userData);
+                try {
+                  localStorage.setItem('epsr_user', JSON.stringify(userData));
+                } catch {}
+              }
             }
+          } finally {
+            if (active) setLoading(false);
           }
-        } finally {
-          if (active) setLoading(false);
+        } else if (active) {
+          setLoading(false);
         }
 
         const {

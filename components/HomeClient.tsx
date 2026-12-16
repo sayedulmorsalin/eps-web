@@ -2,25 +2,40 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { ProductCard, type Product } from './ProductCard';
+import { BannerCarousel } from './BannerCarousel';
 import { useLanguage } from '../context/LanguageContext';
 import { trackPageView } from '../lib/analytics';
 import {
   EPSR_CATEGORIES,
+  fetchActiveBannersClient,
   fetchHomeProductsClient,
+  getCategoryIconSrc,
+  getInstantHomeBanners,
   getInstantHomeProducts,
   seedCatalogProducts,
+  seedHomeBanners,
+  type StoreBanner,
 } from '../lib/catalog';
 
 interface HomeClientProps {
   initialProducts: Product[];
   initialFetched: boolean;
+  initialBanners?: StoreBanner[];
+  initialBannersFetched?: boolean;
 }
 
-export function HomeClient({ initialProducts, initialFetched }: HomeClientProps) {
+export function HomeClient({
+  initialProducts,
+  initialFetched,
+  initialBanners = [],
+  initialBannersFetched = false,
+}: HomeClientProps) {
   const { language, t } = useLanguage();
   const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [banners, setBanners] = useState<StoreBanner[]>(initialBanners);
   const [loading, setLoading] = useState(!initialFetched && initialProducts.length === 0);
   const categories = EPSR_CATEGORIES;
 
@@ -28,8 +43,30 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
     trackPageView('/');
     let active = true;
 
+    const loadBanners = async () => {
+      if (initialBannersFetched) {
+        seedHomeBanners(initialBanners);
+        return;
+      }
+
+      const cachedBanners = getInstantHomeBanners();
+      if (active && cachedBanners.banners.length > 0) {
+        setBanners(cachedBanners.banners);
+        if (cachedBanners.fresh) return;
+      }
+
+      try {
+        const freshBanners = await fetchActiveBannersClient();
+        if (active) {
+          setBanners(freshBanners);
+        }
+      } catch {
+        // Leave existing banners untouched if request fails
+      }
+    };
+
     const loadHome = async () => {
-      if (initialProducts.length > 0) {
+      if (initialFetched) {
         seedCatalogProducts(initialProducts, 'home');
         return;
       }
@@ -54,75 +91,17 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
       }
     };
 
-    if (initialFetched && initialProducts.length > 0) {
-      seedCatalogProducts(initialProducts, 'home');
-      const timer = setTimeout(async () => {
-        try {
-          const fresh = await fetchHomeProductsClient();
-          if (active && fresh.length > 0) {
-            setProducts(fresh);
-          }
-        } catch {
-          // Keep server-rendered products on silent background error
-        }
-      }, 1500);
-      return () => {
-        active = false;
-        clearTimeout(timer);
-      };
-    }
-
+    void loadBanners();
     void loadHome();
     return () => {
       active = false;
     };
-  }, [initialFetched, initialProducts]);
+  }, [initialFetched, initialProducts, initialBanners, initialBannersFetched]);
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-10">
-      {/* EPSR Hero Banner */}
-      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#10182A] via-[#133B46] to-[#109487] text-white p-5 sm:p-10 lg:p-12 shadow-xl border border-[#1E293B]">
-        <div className="relative z-10 max-w-2xl space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#109487]/25 text-[#5EEAD4] text-[11px] sm:text-xs font-black border border-[#109487]/50 backdrop-blur-xs">
-            <Sparkles className="w-3.5 h-3.5 text-teal-300 shrink-0" />
-            <span>{language === 'bn' ? 'কুপন: EID20 দিয়ে ২০% ক্যাশব্যাক' : 'Use Code: EID20 for 20% OFF'}</span>
-          </div>
-
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-snug sm:leading-tight">
-            {language === 'bn'
-              ? 'রাজশাহীর অনলাইন গ্রোসারি সুপারশপ'
-              : 'EPSR Online Grocery Superstore'}
-          </h1>
-
-          <p className="text-gray-300 text-xs sm:text-sm leading-relaxed max-w-xl line-clamp-3 sm:line-clamp-none">
-            {t('tagline')}. তাজা শাকসবজি, চাল-ডাল, সয়াবিন তেল, ডিম, খাঁটি দুধ ও নিত্যপ্রয়োজনীয় সকল মুদি সামগ্রী সরাসরি আপনার বাসায় পৌঁছে দিচ্ছি মাত্র ৬০ মিনিটে।
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 sm:pt-3">
-            <Link
-              href="/products"
-              className="flex-1 sm:flex-initial justify-center px-5 sm:px-7 py-3 sm:py-3.5 bg-[#109487] hover:bg-[#0C7A6F] text-white font-black text-xs sm:text-sm rounded-full transition shadow-lg hover:shadow-xl flex items-center gap-2 min-h-[44px]"
-            >
-              <span>{language === 'bn' ? 'বাজার করুন' : 'Shop Grocery'}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href="tel:+8801700000000"
-              className="px-4 sm:px-6 py-3 sm:py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm rounded-full border border-white/20 transition backdrop-blur-xs min-h-[44px] inline-flex items-center"
-            >
-              📞 {t('hotline')}
-            </a>
-          </div>
-        </div>
-
-        {/* Decorative graphic right */}
-        <div className="hidden lg:flex absolute right-10 bottom-0 top-0 items-center justify-center pointer-events-none select-none">
-          <div className="relative">
-            <div className="w-64 h-64 rounded-full bg-[#109487]/25 blur-3xl absolute -inset-4" />
-            <span className="text-[120px] relative z-10 drop-shadow-2xl">🥦</span>
-          </div>
-        </div>
-      </section>
+      {/* Uploaded Storefront Banner Carousel */}
+      <BannerCarousel banners={banners} />
 
       {/* Trust Highlights - Compact on Mobile */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
@@ -190,10 +169,17 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
               <Link
                 key={cat.id}
                 href={`/products?categoryId=${cat.id}`}
-                className="w-[104px] sm:w-auto shrink-0 p-3 sm:p-4 bg-white rounded-2xl border border-gray-100 flex flex-col items-center text-center gap-2 hover:border-[#109487] hover:shadow-md transition group"
+                className="w-[112px] sm:w-auto shrink-0 p-3 sm:p-4 bg-white rounded-2xl border border-gray-100 flex flex-col items-center text-center gap-2.5 hover:border-[#109487] hover:shadow-md transition group"
               >
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#E6F7F5] flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-110 transition">
-                  {cat.icon || '🍯'}
+                <div className="w-15 h-15 sm:w-18 sm:h-18 rounded-full bg-[#E6F7F5] flex items-center justify-center p-1.5 group-hover:scale-110 transition">
+                  <Image
+                    src={getCategoryIconSrc(cat)}
+                    alt={catName}
+                    width={56}
+                    height={56}
+                    unoptimized
+                    className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
+                  />
                 </div>
                 <span className="font-extrabold text-[11px] sm:text-xs text-gray-900 group-hover:text-[#109487] line-clamp-1">
                   {catName}
@@ -207,9 +193,21 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
       {/* Daily Best Sells (EPSR Lineup) */}
       <section className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <div>
-            <h2 className="text-lg sm:text-xl font-black text-[#10182A]">{t('daily_best_sells')}</h2>
-            <p className="text-[11px] sm:text-xs text-gray-500">সবচেয়ে জনপ্রিয় খাঁটি খাদ্যপণ্যসমূহ</p>
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#E6F7F5] border border-[#109487]/20 flex items-center justify-center shrink-0 p-1 shadow-xs">
+              <Image
+                src="/icons/essential-daily-groceries.svg"
+                alt={t('daily_best_sells')}
+                width={48}
+                height={48}
+                unoptimized
+                className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
+              />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-lg sm:text-xl font-black text-[#10182A] truncate">{t('daily_best_sells')}</h2>
+              <p className="text-[11px] sm:text-xs text-gray-500 truncate">সবচেয়ে জনপ্রিয় খাঁটি খাদ্যপণ্যসমূহ</p>
+            </div>
           </div>
           <Link
             href="/products"
@@ -238,7 +236,7 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
             {products.map((product, idx) => (
-              <ProductCard key={product.id} product={product} priority={idx < 4} />
+              <ProductCard key={product.id} product={product} priority={idx < 2} />
             ))}
           </div>
         )}

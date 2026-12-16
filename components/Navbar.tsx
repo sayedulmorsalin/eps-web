@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ShoppingBag, Search, Globe, User, LogOut, Package, PhoneCall } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -63,10 +64,13 @@ export const Navbar = () => {
         <div className="flex items-center justify-between h-14 sm:h-20 gap-2 sm:gap-4">
           {/* EPSR Logo */}
           <Link href="/" className="flex items-center gap-2 sm:gap-3 shrink-0 group">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white overflow-hidden shadow-sm group-hover:scale-105 transition border border-[#109487]/30">
-              <img
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white overflow-hidden shadow-sm group-hover:scale-105 transition border border-[#109487]/30 relative">
+              <Image
                 src="/epsr-icon.png"
                 alt="EPSR"
+                width={44}
+                height={44}
+                priority
                 className="w-full h-full object-cover"
               />
             </div>

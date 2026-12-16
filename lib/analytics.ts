@@ -149,11 +149,18 @@ export function initWebSessionHeartbeat(): void {
   });
 }
 
-// Auto-initialize heartbeat only when browser is idle after initial load
+// Auto-initialize heartbeat only after page finishes loading & browser is idle
 if (typeof window !== 'undefined') {
-  scheduleIdle(() => {
-    initWebSessionHeartbeat();
-  }, 2000);
+  const startWhenIdle = () => {
+    scheduleIdle(() => {
+      initWebSessionHeartbeat();
+    }, 4000);
+  };
+  if (document.readyState === 'complete') {
+    startWhenIdle();
+  } else {
+    window.addEventListener('load', startWhenIdle, { once: true });
+  }
 }
 
 // 6. Helpers
@@ -165,7 +172,7 @@ export function trackPageView(pagePath: string, properties?: Record<string, unkn
       pagePath,
       properties,
     });
-  }, 800);
+  }, 2500);
 }
 
 export function trackProductView(product: {
@@ -189,7 +196,7 @@ export function trackProductView(product: {
         timeSpentSeconds: product.timeSpentSeconds || 0,
       },
     });
-  }, 800);
+  }, 2500);
 }
 
 export function trackAddToCart(

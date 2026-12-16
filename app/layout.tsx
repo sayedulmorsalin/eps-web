@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Suspense } from 'react';
 import './globals.css';
 import { LanguageProvider } from '../context/LanguageContext';
 import { AuthProvider } from '../context/AuthContext';
@@ -7,6 +8,7 @@ import { Navbar } from '../components/Navbar';
 import { CartDrawer } from '../components/CartDrawer';
 import { Footer } from '../components/Footer';
 import { MobileBottomNav } from '../components/MobileBottomNav';
+import { RuntimeConfigScript } from '../components/RuntimeConfigScript';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -45,8 +47,10 @@ export default function RootLayout({
 }) {
   let supabaseOrigin: string | null = null;
   try {
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
-      supabaseOrigin = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin;
+    const configuredUrl =
+      process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+    if (configuredUrl) {
+      supabaseOrigin = new URL(configuredUrl).origin;
     }
   } catch {
     supabaseOrigin = null;
@@ -63,6 +67,9 @@ export default function RootLayout({
         )}
       </head>
       <body className="min-h-full flex flex-col bg-[#F4F8F7] text-[#10182A] overflow-x-hidden">
+        <Suspense fallback={null}>
+          <RuntimeConfigScript />
+        </Suspense>
         <LanguageProvider>
           <AuthProvider>
             <CartProvider>

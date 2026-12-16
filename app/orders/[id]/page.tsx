@@ -160,7 +160,7 @@ function OrderTrackingContent() {
   if (loading) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center">
-        <div className="w-10 h-10 border-4 border-[#F48721] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+        <div className="w-10 h-10 border-4 border-[#109487] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
         <p className="text-xs font-bold text-gray-500">Connecting to live delivery tracking...</p>
       </div>
     );
@@ -202,7 +202,7 @@ function OrderTrackingContent() {
       {/* Header Card */}
       <div className="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-gray-100 shadow-xs flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <div>
-          <span className="text-[11px] font-bold text-[#F48721] tracking-wider uppercase block">
+          <span className="text-[11px] font-bold text-[#109487] tracking-wider uppercase block">
             {t('track_order')}
           </span>
           <h1 className="text-lg sm:text-xl font-extrabold text-gray-900 mt-0.5">
@@ -214,8 +214,8 @@ function OrderTrackingContent() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-[#F48721] animate-ping shrink-0" />
-          <span className="px-3 py-1 bg-[#FFF7ED] text-[#F48721] font-extrabold text-xs rounded-full border border-[#F48721]/30 uppercase">
+          <span className="w-3 h-3 rounded-full bg-[#109487] animate-ping shrink-0" />
+          <span className="px-3 py-1 bg-[#E6F7F5] text-[#109487] font-extrabold text-xs rounded-full border border-[#109487]/30 uppercase">
             {order.status.replace(/_/g, ' ')}
           </span>
         </div>
@@ -235,9 +235,9 @@ function OrderTrackingContent() {
                 <div
                   className={`w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all ${
                     isCompleted
-                      ? 'bg-[#F48721] text-white shadow-md'
+                      ? 'bg-[#109487] text-white shadow-md'
                       : 'bg-gray-100 text-gray-400'
-                  } ${isCurrent ? 'ring-3 sm:ring-4 ring-[#F48721]/20 scale-105 sm:scale-110' : ''}`}
+                  } ${isCurrent ? 'ring-3 sm:ring-4 ring-[#109487]/20 scale-105 sm:scale-110' : ''}`}
                 >
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
@@ -289,7 +289,7 @@ function OrderTrackingContent() {
                   </span>
                   <div>
                     <h4 className="text-xs font-black text-gray-900 flex items-center gap-1.5">
-                      <MapIcon className="w-4 h-4 text-[#F48721]" />
+                      <MapIcon className="w-4 h-4 text-[#109487]" />
                       গুগল ম্যাপ লাইভ ট্র্যাকিং (Google Maps Live)
                     </h4>
                     <p className="text-[10px] text-gray-500 font-bold">
@@ -306,7 +306,7 @@ function OrderTrackingContent() {
                     href={directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#F48721] hover:bg-[#d97316] text-white text-xs font-bold rounded-xl transition shadow-xs"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#109487] hover:bg-[#0C7A6F] text-white text-xs font-bold rounded-xl transition shadow-xs"
                   >
                     <span>গুগল ম্যাপে ডিরেকশন</span>
                     <ExternalLink className="w-3 h-3" />
@@ -330,9 +330,9 @@ function OrderTrackingContent() {
               </div>
 
               {/* Live Status Strip (never overlaps map on small phones) */}
-              <div className="bg-[#221E1F] text-white p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="bg-[#10182A] text-white p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#F48721] flex items-center justify-center text-xl shadow-md shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#109487] flex items-center justify-center text-xl shadow-md shrink-0">
                     🛵
                   </div>
                   <div className="min-w-0">
@@ -347,7 +347,7 @@ function OrderTrackingContent() {
                 </div>
                 <div className="flex items-center justify-between sm:block sm:text-right sm:pl-4 border-t sm:border-t-0 sm:border-l border-neutral-700 pt-2 sm:pt-0 shrink-0">
                   <p className="text-[10px] text-gray-400 uppercase tracking-wider font-bold">আনুমানিক সময়</p>
-                  <p className="text-sm font-black text-[#F48721]">{etaDisplay}</p>
+                  <p className="text-sm font-black text-[#109487]">{etaDisplay}</p>
                 </div>
               </div>
             </div>
@@ -356,7 +356,7 @@ function OrderTrackingContent() {
 
         return (
           <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-xs text-center space-y-3">
-            <div className="w-14 h-14 bg-[#FFF7ED] text-[#F48721] rounded-2xl mx-auto flex items-center justify-center text-2xl">
+            <div className="w-14 h-14 bg-[#E6F7F5] text-[#109487] rounded-2xl mx-auto flex items-center justify-center text-2xl">
               📦
             </div>
             <h4 className="font-extrabold text-sm text-gray-900">
@@ -386,7 +386,7 @@ function OrderTrackingContent() {
           {order.rider ? (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-[#FFF7ED] flex items-center justify-center text-xl text-[#F48721] font-bold">
+                <div className="w-12 h-12 rounded-full bg-[#E6F7F5] flex items-center justify-center text-xl text-[#109487] font-bold">
                   🏍️
                 </div>
                 <div>
@@ -400,7 +400,7 @@ function OrderTrackingContent() {
               </div>
               <a
                 href={`tel:${order.rider.user?.phone || '+8801700000002'}`}
-                className="p-3 bg-[#FFF7ED] hover:bg-[#ffeedd] text-[#F48721] rounded-full transition"
+                className="p-3 bg-[#E6F7F5] hover:bg-[#CCFBF1] text-[#109487] rounded-full transition"
                 title={t('call_rider')}
               >
                 <Phone className="w-4 h-4" />
@@ -414,7 +414,7 @@ function OrderTrackingContent() {
         <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-xs space-y-2">
           <h3 className="font-extrabold text-sm text-gray-900">{t('delivery_address')}</h3>
           <div className="flex items-start gap-2 pt-1 text-xs text-gray-700">
-            <MapPin className="w-4 h-4 text-[#F48721] shrink-0 mt-0.5" />
+            <MapPin className="w-4 h-4 text-[#109487] shrink-0 mt-0.5" />
             <p className="leading-relaxed font-medium">
               {order.delivery_address || order.deliveryAddress || 'রাজশাহী'}
             </p>

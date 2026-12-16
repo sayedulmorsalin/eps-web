@@ -24,10 +24,10 @@ export const CartDrawer = () => {
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
         <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col">
           {/* Header */}
-          <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-[#FFF7ED]">
+          <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-[#E6F7F5]">
             <div className="flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5 text-[#F48721]" />
-              <h2 className="font-extrabold text-[#221E1F] text-base">
+              <ShoppingBag className="w-5 h-5 text-[#109487]" />
+              <h2 className="font-extrabold text-[#10182A] text-base">
                 {t('cart')} ({items.length})
               </h2>
             </div>
@@ -54,7 +54,7 @@ export const CartDrawer = () => {
                 <button
                   type="button"
                   onClick={() => setIsCartOpen(false)}
-                  className="mt-4 px-5 py-3 bg-[#F48721] text-white text-xs font-bold rounded-full hover:bg-[#e07515] transition shadow-md"
+                  className="mt-4 px-5 py-3 bg-[#109487] text-white text-xs font-bold rounded-full hover:bg-[#0C7A6F] transition shadow-md"
                 >
                   {language === 'bn' ? 'কেনাকাটা শুরু করুন' : 'Start Shopping'}
                 </button>
@@ -87,7 +87,7 @@ export const CartDrawer = () => {
                       <p className="text-[11px] text-gray-500 font-medium">
                         {item.unit || '১ ইউনিট'}
                       </p>
-                      <p className="text-xs font-black text-[#F48721] mt-0.5">
+                      <p className="text-xs font-black text-[#109487] mt-0.5">
                         ৳{Number(itemPrice).toFixed(0)}
                       </p>
                     </div>
@@ -97,7 +97,7 @@ export const CartDrawer = () => {
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, -1)}
-                        className="w-7 h-7 flex items-center justify-center text-gray-600 hover:text-[#F48721] rounded-lg active:bg-gray-100"
+                        className="w-7 h-7 flex items-center justify-center text-gray-600 hover:text-[#109487] rounded-lg active:bg-gray-100"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="w-3.5 h-3.5" />
@@ -108,7 +108,7 @@ export const CartDrawer = () => {
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, 1)}
-                        className="w-7 h-7 flex items-center justify-center text-gray-600 hover:text-[#F48721] rounded-lg active:bg-gray-100"
+                        className="w-7 h-7 flex items-center justify-center text-gray-600 hover:text-[#109487] rounded-lg active:bg-gray-100"
                         aria-label="Increase quantity"
                       >
                         <Plus className="w-3.5 h-3.5" />
@@ -142,9 +142,9 @@ export const CartDrawer = () => {
                   {language === 'bn' ? 'বিনামূল্যে (Free)' : 'Free'}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-sm font-black text-[#221E1F] pt-2 border-t border-gray-200">
+              <div className="flex items-center justify-between text-sm font-black text-[#10182A] pt-2 border-t border-gray-200">
                 <span>{t('total')}</span>
-                <span className="text-[#F48721] text-lg font-black">
+                <span className="text-[#109487] text-lg font-black">
                   ৳{subtotal.toFixed(0)}
                 </span>
               </div>
@@ -152,7 +152,7 @@ export const CartDrawer = () => {
               <Link
                 href="/checkout"
                 onClick={() => setIsCartOpen(false)}
-                className="w-full py-3.5 bg-[#F48721] hover:bg-[#e07515] text-white rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-lg active:scale-[0.99]"
+                className="w-full py-3.5 bg-[#109487] hover:bg-[#0C7A6F] text-white rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-lg active:scale-[0.99]"
               >
                 <span>{t('checkout')}</span>
                 <ArrowRight className="w-4 h-4" />

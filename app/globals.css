@@ -1,13 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F9FAFB;
-  --foreground: #221E1F;
+  --background: #F4F8F7;
+  --foreground: #10182A;
+  --brand-primary: #109487;
+  --brand-primary-hover: #0C7A6F;
+  --brand-dark: #10182A;
+  --brand-tint: #E6F7F5;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-tint: var(--brand-tint);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

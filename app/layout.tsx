@@ -12,7 +12,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#221E1F',
+  themeColor: '#109487',
 };
 
 export const metadata: Metadata = {
@@ -62,7 +62,7 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <body className="min-h-full flex flex-col bg-[#F9FAFB] text-[#221E1F] overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-[#F4F8F7] text-[#10182A] overflow-x-hidden">
         <LanguageProvider>
           <AuthProvider>
             <CartProvider>

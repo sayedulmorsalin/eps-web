@@ -81,10 +81,10 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-10">
       {/* EPSR Hero Banner */}
-      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#221E1F] via-[#2F2621] to-[#F48721] text-white p-5 sm:p-10 lg:p-12 shadow-xl border border-neutral-800">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#10182A] via-[#133B46] to-[#109487] text-white p-5 sm:p-10 lg:p-12 shadow-xl border border-[#1E293B]">
         <div className="relative z-10 max-w-2xl space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F48721]/20 text-[#F48721] text-[11px] sm:text-xs font-black border border-[#F48721]/40 backdrop-blur-xs">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#109487]/25 text-[#5EEAD4] text-[11px] sm:text-xs font-black border border-[#109487]/50 backdrop-blur-xs">
+            <Sparkles className="w-3.5 h-3.5 text-teal-300 shrink-0" />
             <span>{language === 'bn' ? 'কুপন: EID20 দিয়ে ২০% ক্যাশব্যাক' : 'Use Code: EID20 for 20% OFF'}</span>
           </div>
 
@@ -101,7 +101,7 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 sm:pt-3">
             <Link
               href="/products"
-              className="flex-1 sm:flex-initial justify-center px-5 sm:px-7 py-3 sm:py-3.5 bg-[#F48721] hover:bg-[#e07515] text-white font-black text-xs sm:text-sm rounded-full transition shadow-lg hover:shadow-xl flex items-center gap-2 min-h-[44px]"
+              className="flex-1 sm:flex-initial justify-center px-5 sm:px-7 py-3 sm:py-3.5 bg-[#109487] hover:bg-[#0C7A6F] text-white font-black text-xs sm:text-sm rounded-full transition shadow-lg hover:shadow-xl flex items-center gap-2 min-h-[44px]"
             >
               <span>{language === 'bn' ? 'বাজার করুন' : 'Shop Grocery'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -118,7 +118,7 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
         {/* Decorative graphic right */}
         <div className="hidden lg:flex absolute right-10 bottom-0 top-0 items-center justify-center pointer-events-none select-none">
           <div className="relative">
-            <div className="w-64 h-64 rounded-full bg-[#F48721]/20 blur-3xl absolute -inset-4" />
+            <div className="w-64 h-64 rounded-full bg-[#109487]/25 blur-3xl absolute -inset-4" />
             <span className="text-[120px] relative z-10 drop-shadow-2xl">🥦</span>
           </div>
         </div>
@@ -127,7 +127,7 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
       {/* Trust Highlights - Compact on Mobile */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         <div className="p-3 sm:p-4 bg-white rounded-2xl border border-gray-100 flex items-center gap-2.5 sm:gap-3 shadow-xs">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#FFF7ED] flex items-center justify-center text-[#F48721] shrink-0 font-bold text-lg sm:text-xl">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#E6F7F5] flex items-center justify-center text-[#109487] shrink-0 font-bold text-lg sm:text-xl">
             🌾
           </div>
           <div className="min-w-0">
@@ -137,7 +137,7 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
         </div>
 
         <div className="p-3 sm:p-4 bg-white rounded-2xl border border-gray-100 flex items-center gap-2.5 sm:gap-3 shadow-xs">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#FFF7ED] flex items-center justify-center text-[#F48721] shrink-0 font-bold text-lg sm:text-xl">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#E6F7F5] flex items-center justify-center text-[#109487] shrink-0 font-bold text-lg sm:text-xl">
             💵
           </div>
           <div className="min-w-0">
@@ -147,7 +147,7 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
         </div>
 
         <div className="p-3 sm:p-4 bg-white rounded-2xl border border-gray-100 flex items-center gap-2.5 sm:gap-3 shadow-xs">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#FFF7ED] flex items-center justify-center text-[#F48721] shrink-0 font-bold text-lg sm:text-xl">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#E6F7F5] flex items-center justify-center text-[#109487] shrink-0 font-bold text-lg sm:text-xl">
             🚚
           </div>
           <div className="min-w-0">
@@ -157,7 +157,7 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
         </div>
 
         <div className="p-3 sm:p-4 bg-white rounded-2xl border border-gray-100 flex items-center gap-2.5 sm:gap-3 shadow-xs">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#FFF7ED] flex items-center justify-center text-[#F48721] shrink-0 font-bold text-lg sm:text-xl">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#E6F7F5] flex items-center justify-center text-[#109487] shrink-0 font-bold text-lg sm:text-xl">
             ⭐
           </div>
           <div className="min-w-0">
@@ -171,12 +171,12 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
       <section className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg sm:text-xl font-black text-[#221E1F]">{t('popular_categories')}</h2>
+            <h2 className="text-lg sm:text-xl font-black text-[#10182A]">{t('popular_categories')}</h2>
             <p className="text-[11px] sm:text-xs text-gray-500">বিশুদ্ধ ও স্বাস্থ্যসম্মত খাদ্য বিভাগসমূহ</p>
           </div>
           <Link
             href="/products"
-            className="text-xs font-black text-[#F48721] hover:underline flex items-center gap-1 shrink-0"
+            className="text-xs font-black text-[#109487] hover:underline flex items-center gap-1 shrink-0"
           >
             <span>সকল পণ্য</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -190,12 +190,12 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
               <Link
                 key={cat.id}
                 href={`/products?categoryId=${cat.id}`}
-                className="w-[104px] sm:w-auto shrink-0 p-3 sm:p-4 bg-white rounded-2xl border border-gray-100 flex flex-col items-center text-center gap-2 hover:border-[#F48721] hover:shadow-md transition group"
+                className="w-[104px] sm:w-auto shrink-0 p-3 sm:p-4 bg-white rounded-2xl border border-gray-100 flex flex-col items-center text-center gap-2 hover:border-[#109487] hover:shadow-md transition group"
               >
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FFF7ED] flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-110 transition">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#E6F7F5] flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-110 transition">
                   {cat.icon || '🍯'}
                 </div>
-                <span className="font-extrabold text-[11px] sm:text-xs text-gray-900 group-hover:text-[#F48721] line-clamp-1">
+                <span className="font-extrabold text-[11px] sm:text-xs text-gray-900 group-hover:text-[#109487] line-clamp-1">
                   {catName}
                 </span>
               </Link>
@@ -208,12 +208,12 @@ export function HomeClient({ initialProducts, initialFetched }: HomeClientProps)
       <section className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg sm:text-xl font-black text-[#221E1F]">{t('daily_best_sells')}</h2>
+            <h2 className="text-lg sm:text-xl font-black text-[#10182A]">{t('daily_best_sells')}</h2>
             <p className="text-[11px] sm:text-xs text-gray-500">সবচেয়ে জনপ্রিয় খাঁটি খাদ্যপণ্যসমূহ</p>
           </div>
           <Link
             href="/products"
-            className="text-xs font-black text-[#F48721] hover:underline flex items-center gap-1 shrink-0"
+            className="text-xs font-black text-[#109487] hover:underline flex items-center gap-1 shrink-0"
           >
             <span>আরও দেখুন</span>
             <ArrowRight className="w-3.5 h-3.5" />

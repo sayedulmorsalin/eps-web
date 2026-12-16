@@ -29,24 +29,24 @@ export const Footer = () => {
 
           {/* Quick Links + Hotline */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-            <Link href="/products" className="text-gray-300 hover:text-[#F48721] transition font-semibold">
+            <Link href="/products" className="text-gray-300 hover:text-[#109487] transition font-semibold">
               {language === 'bn' ? 'সকল পণ্য' : 'Products'}
             </Link>
-            <Link href="/orders" className="text-gray-300 hover:text-[#F48721] transition font-semibold">
+            <Link href="/orders" className="text-gray-300 hover:text-[#109487] transition font-semibold">
               {language === 'bn' ? 'অর্ডার ট্র্যাক' : 'Track Order'}
             </Link>
-            <Link href="/login" className="text-gray-300 hover:text-[#F48721] transition font-semibold">
+            <Link href="/login" className="text-gray-300 hover:text-[#109487] transition font-semibold">
               {t('login')}
             </Link>
-            <Link href="/privacy-policy" className="text-gray-300 hover:text-[#F48721] transition font-semibold">
+            <Link href="/privacy-policy" className="text-gray-300 hover:text-[#109487] transition font-semibold">
               {language === 'bn' ? 'প্রাইভেসি পলিসি' : 'Privacy Policy'}
             </Link>
-            <Link href="/terms-and-conditions" className="text-gray-300 hover:text-[#F48721] transition font-semibold">
+            <Link href="/terms-and-conditions" className="text-gray-300 hover:text-[#109487] transition font-semibold">
               {language === 'bn' ? 'শর্তাবলি' : 'Terms'}
             </Link>
             <a
               href="tel:+8801700000000"
-              className="inline-flex items-center gap-1.5 font-extrabold text-[#F48721] hover:underline"
+              className="inline-flex items-center gap-1.5 font-extrabold text-[#109487] hover:underline"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>{t('hotline')}</span>

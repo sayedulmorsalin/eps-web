@@ -6,7 +6,7 @@ import type { RealtimeChannel } from '@supabase/supabase-js';
  */
 export function subscribeToOrderStatus(
   orderId: string,
-  onStatusChange: (status: string, payload: any) => void
+  onStatusChange: (status: string, payload: Record<string, unknown>) => void
 ): RealtimeChannel {
   const supabase = getSupabaseClient();
   const channel = supabase

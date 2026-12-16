@@ -15,9 +15,20 @@ export interface CartItem {
   quantity: number;
 }
 
+export interface CartProductInput {
+  id: string;
+  nameEn: string;
+  nameBn: string;
+  price: number;
+  discountedPrice?: number;
+  unit?: string;
+  imageUrl?: string;
+  vendorId: string;
+}
+
 interface CartContextType {
   items: CartItem[];
-  addItem: (product: any, quantity?: number) => void;
+  addItem: (product: CartProductInput, quantity?: number) => void;
   updateQuantity: (id: string, delta: number) => void;
   removeItem: (id: string) => void;
   clearCart: () => void;
@@ -44,14 +55,21 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem('epsr_cart');
-    if (saved) {
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
       try {
-        setItems(JSON.parse(saved));
+        const saved = localStorage.getItem('epsr_cart');
+        if (saved) {
+          setItems(JSON.parse(saved));
+        }
       } catch (e) {
         console.error(e);
       }
-    }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const saveItems = (newItems: CartItem[]) => {
@@ -59,7 +77,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem('epsr_cart', JSON.stringify(newItems));
   };
 
-  const addItem = (product: any, quantity = 1) => {
+  const addItem = (product: CartProductInput, quantity = 1) => {
     const existing = items.find((i) => i.id === product.id);
     let updated: CartItem[];
     if (existing) {

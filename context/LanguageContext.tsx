@@ -113,10 +113,21 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [language, setLanguageState] = useState<Language>('bn');
 
   useEffect(() => {
-    const saved = localStorage.getItem('epsr_lang') as Language;
-    if (saved && (saved === 'en' || saved === 'bn')) {
-      setLanguageState(saved);
-    }
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      try {
+        const saved = localStorage.getItem('epsr_lang') as Language | null;
+        if (saved && (saved === 'en' || saved === 'bn')) {
+          setLanguageState(saved);
+        }
+      } catch {
+        // Ignore storage access errors
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const setLanguage = (lang: Language) => {

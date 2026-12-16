@@ -17,7 +17,7 @@ interface Order {
 }
 
 const STATUS_STYLES: Record<string, string> = {
-  PENDING: 'bg-[#F48721] text-white',
+  PENDING: 'bg-[#109487] text-white',
   CONFIRMED: 'bg-blue-500 text-white',
   PICKED_UP: 'bg-purple-500 text-white',
   ON_THE_WAY: 'bg-indigo-500 text-white',
@@ -82,9 +82,9 @@ export default function OrdersPage() {
   }, [token, router]);
 
   return (
-    <div className="min-h-screen bg-[#F8F8F8] py-5 sm:py-8 px-3 sm:px-4">
+    <div className="min-h-screen bg-[#F4F8F7] py-5 sm:py-8 px-3 sm:px-4">
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-xl sm:text-2xl font-black text-[#221E1F] mb-4 sm:mb-6">আমার অর্ডার</h1>
+        <h1 className="text-xl sm:text-2xl font-black text-[#10182A] mb-4 sm:mb-6">আমার অর্ডার</h1>
 
         {loading ? (
           <div className="space-y-4">
@@ -95,9 +95,9 @@ export default function OrdersPage() {
         ) : orders.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gray-100 p-10 flex flex-col items-center gap-4">
             <Package className="w-16 h-16 text-gray-300" />
-            <h2 className="text-xl font-bold text-[#221E1F]">কোনো অর্ডার নেই</h2>
+            <h2 className="text-xl font-bold text-[#10182A]">কোনো অর্ডার নেই</h2>
             <p className="text-gray-500 text-sm">আপনি এখনো কোনো অর্ডার দেননি।</p>
-            <Link href="/products" className="bg-[#F48721] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#e07515] transition">
+            <Link href="/products" className="bg-[#109487] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#0C7A6F] transition">
               কেনাকাটা করুন
             </Link>
           </div>
@@ -108,7 +108,7 @@ export default function OrdersPage() {
                 <div className="flex items-center justify-between mb-3">
                   <div>
                     <p className="text-xs text-gray-500 mb-0.5">অর্ডার নম্বর</p>
-                    <p className="font-black text-[#221E1F] text-sm">#{order.id.slice(-8).toUpperCase()}</p>
+                    <p className="font-black text-[#10182A] text-sm">#{order.id.slice(-8).toUpperCase()}</p>
                   </div>
                   <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS_STYLES[order.status] || 'bg-gray-200 text-gray-700'}`}>
                     {STATUS_LABELS[order.status] || order.status}
@@ -116,7 +116,7 @@ export default function OrdersPage() {
                 </div>
 
                 <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
-                  <span className="font-bold text-[#F48721]">৳{Number(order.totalAmount).toFixed(0)}</span>
+                  <span className="font-bold text-[#109487]">৳{Number(order.totalAmount).toFixed(0)}</span>
                   <span className="text-gray-400">•</span>
                   <span>{order.items?.length || 0} টি পণ্য</span>
                   <span className="text-gray-400">•</span>
@@ -125,7 +125,7 @@ export default function OrdersPage() {
 
                 <Link
                   href={`/orders/${order.id}`}
-                  className="flex items-center justify-between bg-[#FFF7ED] hover:bg-[#F48721]/10 text-[#F48721] font-bold text-sm px-4 py-2.5 rounded-xl transition"
+                  className="flex items-center justify-between bg-[#E6F7F5] hover:bg-[#109487]/10 text-[#109487] font-bold text-sm px-4 py-2.5 rounded-xl transition"
                 >
                   <span>ট্র্যাক করুন</span>
                   <ChevronRight className="w-4 h-4" />

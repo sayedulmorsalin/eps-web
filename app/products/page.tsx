@@ -114,7 +114,7 @@ function ProductsContent() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={language === 'bn' ? 'পণ্য খুঁজুন...' : 'Search groceries...'}
-            className="w-full pl-9 pr-4 py-2.5 text-base sm:text-xs rounded-xl border border-gray-200 focus:outline-none focus:border-[#F48721]"
+            className="w-full pl-9 pr-4 py-2.5 text-base sm:text-xs rounded-xl border border-gray-200 focus:outline-none focus:border-[#109487]"
           />
           <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
         </div>
@@ -126,7 +126,7 @@ function ProductsContent() {
             onClick={() => setSelectedCategory('')}
             className={`px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold transition shrink-0 ${
               selectedCategory === ''
-                ? 'bg-[#F48721] text-white shadow-xs'
+                ? 'bg-[#109487] text-white shadow-xs'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
@@ -141,7 +141,7 @@ function ProductsContent() {
                 onClick={() => setSelectedCategory(isSelected ? '' : cat.id)}
                 className={`px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold transition shrink-0 ${
                   isSelected
-                    ? 'bg-[#F48721] text-white shadow-xs'
+                    ? 'bg-[#109487] text-white shadow-xs'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
@@ -157,7 +157,7 @@ function ProductsContent() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="w-full md:w-auto text-base sm:text-xs font-semibold py-2 px-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:border-[#F48721]"
+            className="w-full md:w-auto text-base sm:text-xs font-semibold py-2 px-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:border-[#109487]"
           >
             <option value="newest">Newest First</option>
             <option value="price_asc">Price: Low to High</option>

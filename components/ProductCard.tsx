@@ -49,17 +49,17 @@ export const ProductCard: React.FC<{ product: Product; priority?: boolean }> = R
   return (
     <Link
       href={`/products/${product.id}`}
-      className="bg-white rounded-2xl border border-gray-100 p-2.5 sm:p-4 flex flex-col justify-between hover:shadow-xl hover:border-[#F48721]/30 transition-all duration-300 group relative cursor-pointer"
+      className="bg-white rounded-2xl border border-gray-100 p-2.5 sm:p-4 flex flex-col justify-between hover:shadow-xl hover:border-[#109487]/30 transition-all duration-300 group relative cursor-pointer"
     >
       {/* Discount Pill */}
       {hasDiscount && (
-        <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-[#F48721] text-white text-[10px] font-black px-2 py-0.5 rounded-full z-10 shadow-xs">
+        <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-[#109487] text-white text-[10px] font-black px-2 py-0.5 rounded-full z-10 shadow-xs">
           {language === 'bn' ? `${discountPercent}% ছাড়` : `${discountPercent}% OFF`}
         </span>
       )}
 
       {/* Product Image */}
-      <div className="overflow-hidden rounded-xl bg-[#F8F8F8] aspect-square flex items-center justify-center relative mb-2.5 sm:mb-3">
+      <div className="overflow-hidden rounded-xl bg-[#F4F8F7] aspect-square flex items-center justify-center relative mb-2.5 sm:mb-3">
         {product.imageUrl && !imgError ? (
           <Image
             src={product.imageUrl}
@@ -89,7 +89,7 @@ export const ProductCard: React.FC<{ product: Product; priority?: boolean }> = R
           </span>
         </div>
 
-        <h3 className="font-extrabold text-gray-900 text-xs sm:text-sm line-clamp-2 min-h-[2rem] sm:min-h-[2.5rem] leading-snug group-hover:text-[#F48721] transition">
+        <h3 className="font-extrabold text-gray-900 text-xs sm:text-sm line-clamp-2 min-h-[2rem] sm:min-h-[2.5rem] leading-snug group-hover:text-[#109487] transition">
           {name}
         </h3>
         <p className="text-[10px] sm:text-[11px] text-gray-500 font-medium mt-1 bg-gray-50 inline-block px-2 py-0.5 rounded-md max-w-full truncate">
@@ -100,7 +100,7 @@ export const ProductCard: React.FC<{ product: Product; priority?: boolean }> = R
       {/* Bottom: Price + Action Button */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-2.5 pt-2.5 border-t border-gray-100">
         <div className="flex items-baseline gap-1.5 min-w-0">
-          <span className="text-sm sm:text-base font-black text-[#221E1F]">
+          <span className="text-sm sm:text-base font-black text-[#10182A]">
             ৳{currentPrice.toFixed(0)}
           </span>
           {hasDiscount && (
@@ -113,7 +113,7 @@ export const ProductCard: React.FC<{ product: Product; priority?: boolean }> = R
         {/* Add to Cart or Quantity Controller */}
         {cartItem ? (
           <div
-            className="flex items-center justify-between sm:justify-center gap-1 bg-[#FFF7ED] border border-[#F48721]/30 rounded-xl p-1 w-full sm:w-auto"
+            className="flex items-center justify-between sm:justify-center gap-1 bg-[#E6F7F5] border border-[#109487]/30 rounded-xl p-1 w-full sm:w-auto"
             onClick={(e) => e.preventDefault()}
           >
             <button
@@ -123,12 +123,12 @@ export const ProductCard: React.FC<{ product: Product; priority?: boolean }> = R
                 e.stopPropagation();
                 updateQuantity(product.id, -1);
               }}
-              className="w-7 h-7 flex items-center justify-center text-[#F48721] hover:bg-[#F48721] hover:text-white rounded-lg transition"
+              className="w-7 h-7 flex items-center justify-center text-[#109487] hover:bg-[#109487] hover:text-white rounded-lg transition"
               aria-label="Decrease quantity"
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
-            <span className="text-xs font-black text-[#221E1F] w-6 text-center">
+            <span className="text-xs font-black text-[#10182A] w-6 text-center">
               {cartItem.quantity}
             </span>
             <button
@@ -138,7 +138,7 @@ export const ProductCard: React.FC<{ product: Product; priority?: boolean }> = R
                 e.stopPropagation();
                 updateQuantity(product.id, 1);
               }}
-              className="w-7 h-7 flex items-center justify-center text-[#F48721] hover:bg-[#F48721] hover:text-white rounded-lg transition"
+              className="w-7 h-7 flex items-center justify-center text-[#109487] hover:bg-[#109487] hover:text-white rounded-lg transition"
               aria-label="Increase quantity"
             >
               <Plus className="w-3.5 h-3.5" />
@@ -152,7 +152,7 @@ export const ProductCard: React.FC<{ product: Product; priority?: boolean }> = R
               e.stopPropagation();
               addItem(product, 1);
             }}
-            className="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-[#F48721] hover:bg-[#e07515] active:scale-95 text-white px-3 py-2 rounded-xl text-xs font-black transition shadow-xs hover:shadow-md"
+            className="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-[#109487] hover:bg-[#0C7A6F] active:scale-95 text-white px-3 py-2 rounded-xl text-xs font-black transition shadow-xs hover:shadow-md"
           >
             <ShoppingCart className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">{t('add_to_cart')}</span>

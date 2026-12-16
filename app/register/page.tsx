@@ -42,10 +42,10 @@ function RegisterContent() {
     <div className="min-h-[70vh] flex items-center justify-center px-3 sm:px-4 py-8 sm:py-12">
       <div className="w-full max-w-md bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-gray-100 shadow-xl space-y-5 sm:space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-2xl bg-white overflow-hidden mx-auto shadow-md border border-[#F48721]/30">
+          <div className="w-14 h-14 rounded-2xl bg-white overflow-hidden mx-auto shadow-md border border-[#109487]/30">
             <img src="/epsr-icon.png" alt="EPSR" className="w-full h-full object-cover" />
           </div>
-          <h2 className="text-2xl font-black text-[#221E1F]">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+          <h2 className="text-2xl font-black text-[#10182A]">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
           <p className="text-xs text-gray-500">
             EPSR (Easy Product Service Rajshahi) পরিবারে যোগ দিন এবং নিশ্চিন্তে সেবা নিন
           </p>
@@ -67,7 +67,7 @@ function RegisterContent() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="যেমন: তানভীর আহমেদ"
-                className="w-full pl-9 pr-4 py-3 sm:py-2.5 text-base sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#F48721] focus:ring-1 focus:ring-[#F48721]"
+                className="w-full pl-9 pr-4 py-3 sm:py-2.5 text-base sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#109487] focus:ring-1 focus:ring-[#109487]"
               />
               <UserIcon className="w-4 h-4 text-gray-400 absolute left-3 top-3.5 sm:top-3" />
             </div>
@@ -82,7 +82,7 @@ function RegisterContent() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="w-full pl-9 pr-4 py-3 sm:py-2.5 text-base sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#F48721] focus:ring-1 focus:ring-[#F48721]"
+                className="w-full pl-9 pr-4 py-3 sm:py-2.5 text-base sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#109487] focus:ring-1 focus:ring-[#109487]"
               />
               <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3.5 sm:top-3" />
             </div>
@@ -97,7 +97,7 @@ function RegisterContent() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+88017XXXXXXXX"
-                className="w-full pl-9 pr-4 py-3 sm:py-2.5 text-base sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#F48721] focus:ring-1 focus:ring-[#F48721]"
+                className="w-full pl-9 pr-4 py-3 sm:py-2.5 text-base sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#109487] focus:ring-1 focus:ring-[#109487]"
               />
               <Phone className="w-4 h-4 text-gray-400 absolute left-3 top-3.5 sm:top-3" />
             </div>
@@ -111,7 +111,7 @@ function RegisterContent() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-9 pr-4 py-3 sm:py-2.5 text-base sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#F48721] focus:ring-1 focus:ring-[#F48721]"
+                className="w-full pl-9 pr-4 py-3 sm:py-2.5 text-base sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#109487] focus:ring-1 focus:ring-[#109487]"
               />
               <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-3.5 sm:top-3" />
             </div>
@@ -125,7 +125,7 @@ function RegisterContent() {
                 required
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full pl-9 pr-4 py-3 sm:py-2.5 text-base sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#F48721] focus:ring-1 focus:ring-[#F48721]"
+                className="w-full pl-9 pr-4 py-3 sm:py-2.5 text-base sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#109487] focus:ring-1 focus:ring-[#109487]"
               />
               <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-3.5 sm:top-3" />
             </div>
@@ -134,7 +134,7 @@ function RegisterContent() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-[#F48721] hover:bg-[#e07515] text-white font-extrabold text-sm rounded-xl shadow-md flex items-center justify-center gap-2 transition disabled:opacity-50"
+            className="w-full py-3.5 bg-[#109487] hover:bg-[#0C7A6F] text-white font-extrabold text-sm rounded-xl shadow-md flex items-center justify-center gap-2 transition disabled:opacity-50"
           >
             {loading ? (
               <>
@@ -149,7 +149,7 @@ function RegisterContent() {
 
         <p className="text-center text-xs text-gray-500">
           ইতিমধ্যে অ্যাকাউন্ট আছে?{' '}
-          <Link href="/login" className="font-bold text-[#F48721] hover:underline">
+          <Link href="/login" className="font-bold text-[#109487] hover:underline">
             লগইন করুন
           </Link>
         </p>

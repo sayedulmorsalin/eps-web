@@ -45,7 +45,7 @@ function MobileBottomNavInner() {
         <Link
           href="/"
           className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition active:scale-95 ${
-            isActive('/') ? 'text-[#F48721]' : 'text-gray-500 hover:text-gray-900'
+            isActive('/') ? 'text-[#109487]' : 'text-gray-500 hover:text-gray-900'
           }`}
         >
           <Home className="w-5 h-5" />
@@ -55,7 +55,7 @@ function MobileBottomNavInner() {
         <Link
           href="/products"
           className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition active:scale-95 ${
-            isActive('/products') ? 'text-[#F48721]' : 'text-gray-500 hover:text-gray-900'
+            isActive('/products') ? 'text-[#109487]' : 'text-gray-500 hover:text-gray-900'
           }`}
         >
           <Grid2x2 className="w-5 h-5" />
@@ -65,25 +65,25 @@ function MobileBottomNavInner() {
         <button
           type="button"
           onClick={() => setIsCartOpen(true)}
-          className="relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-gray-700 hover:text-[#F48721] transition active:scale-95"
+          className="relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-gray-700 hover:text-[#109487] transition active:scale-95"
         >
           <div className="relative">
-            <div className="w-10 h-7 rounded-full bg-[#FFF7ED] flex items-center justify-center text-[#F48721] border border-[#F48721]/30">
+            <div className="w-10 h-7 rounded-full bg-[#E6F7F5] flex items-center justify-center text-[#109487] border border-[#109487]/30">
               <ShoppingBag className="w-4 h-4" />
             </div>
             {totalItems > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-[#221E1F] text-white text-[10px] font-black rounded-full flex items-center justify-center">
+              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-[#10182A] text-white text-[10px] font-black rounded-full flex items-center justify-center">
                 {totalItems}
               </span>
             )}
           </div>
-          <span className="text-[#221E1F]">{labels.bag}</span>
+          <span className="text-[#10182A]">{labels.bag}</span>
         </button>
 
         <Link
           href="/orders"
           className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition active:scale-95 ${
-            isActive('/orders') ? 'text-[#F48721]' : 'text-gray-500 hover:text-gray-900'
+            isActive('/orders') ? 'text-[#109487]' : 'text-gray-500 hover:text-gray-900'
           }`}
         >
           <Package className="w-5 h-5" />
@@ -94,7 +94,7 @@ function MobileBottomNavInner() {
           href={user ? '/orders' : '/login'}
           className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition active:scale-95 ${
             isActive('/login') || isActive('/register')
-              ? 'text-[#F48721]'
+              ? 'text-[#109487]'
               : 'text-gray-500 hover:text-gray-900'
           }`}
         >

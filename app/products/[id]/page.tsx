@@ -268,11 +268,11 @@ function ProductDetailContent() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 text-center">
         <span className="text-6xl">🌾</span>
-        <h2 className="text-2xl font-black text-[#221E1F] mt-4">পণ্যটি খুঁজে পাওয়া যায়নি</h2>
+        <h2 className="text-2xl font-black text-[#10182A] mt-4">পণ্যটি খুঁজে পাওয়া যায়নি</h2>
         <p className="text-gray-500 text-sm mt-2">Product could not be found or has been removed.</p>
         <Link
           href="/products"
-          className="inline-block mt-6 px-6 py-3 bg-[#F48721] text-white font-bold rounded-full text-sm hover:bg-[#e07515] transition"
+          className="inline-block mt-6 px-6 py-3 bg-[#109487] text-white font-bold rounded-full text-sm hover:bg-[#0C7A6F] transition"
         >
           সকল পণ্য দেখুন
         </Link>
@@ -305,7 +305,7 @@ function ProductDetailContent() {
       <div>
         <Link
           href="/products"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-600 hover:text-[#F48721] transition py-1"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-600 hover:text-[#109487] transition py-1"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>{language === 'bn' ? 'সকল পণ্যে ফিরে যান' : 'Back to all products'}</span>
@@ -315,9 +315,9 @@ function ProductDetailContent() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-gray-100 shadow-sm">
         {/* Left: Product visual */}
         <div className="flex flex-col items-center">
-          <div className="w-full aspect-square rounded-2xl bg-[#FFF7ED] flex items-center justify-center relative overflow-hidden border border-[#F48721]/20">
+          <div className="w-full aspect-square rounded-2xl bg-[#E6F7F5] flex items-center justify-center relative overflow-hidden border border-[#109487]/20">
             {hasDiscount && (
-              <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#F48721] text-white text-xs font-black px-3 py-1 rounded-full shadow-md z-10">
+              <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#109487] text-white text-xs font-black px-3 py-1 rounded-full shadow-md z-10">
                 {language === 'bn' ? `${discountPercent}% ছাড়` : `${discountPercent}% OFF`}
               </span>
             )}
@@ -351,7 +351,7 @@ function ProductDetailContent() {
         <div className="flex flex-col justify-between space-y-5 sm:space-y-6">
           <div className="space-y-3 sm:space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="bg-[#FFF7ED] text-[#F48721] text-xs font-bold px-3 py-1 rounded-full border border-[#F48721]/30">
+              <span className="bg-[#E6F7F5] text-[#109487] text-xs font-bold px-3 py-1 rounded-full border border-[#109487]/30">
                 {product.unit || '১ ইউনিট'}
               </span>
               <div className="flex items-center gap-1 text-xs text-amber-500 font-bold">
@@ -362,7 +362,7 @@ function ProductDetailContent() {
             </div>
 
             <div>
-              <h1 className="text-xl sm:text-3xl font-black text-[#221E1F] leading-snug">
+              <h1 className="text-xl sm:text-3xl font-black text-[#10182A] leading-snug">
                 {name}
               </h1>
               <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
@@ -372,7 +372,7 @@ function ProductDetailContent() {
 
             {/* Price */}
             <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3 pt-1 sm:pt-2">
-              <span className="text-2xl sm:text-3xl font-black text-[#F48721]">
+              <span className="text-2xl sm:text-3xl font-black text-[#109487]">
                 ৳{currentPrice.toFixed(0)}
               </span>
               {hasDiscount && (
@@ -397,16 +397,16 @@ function ProductDetailContent() {
 
             {/* Trust Badges */}
             <div className="grid grid-cols-3 gap-2 pt-2">
-              <div className="p-2.5 sm:p-3 bg-[#F8F8F8] rounded-xl text-center">
-                <ShieldCheck className="w-5 h-5 text-[#F48721] mx-auto mb-1" />
+              <div className="p-2.5 sm:p-3 bg-[#F4F8F7] rounded-xl text-center">
+                <ShieldCheck className="w-5 h-5 text-[#109487] mx-auto mb-1" />
                 <span className="text-[10px] sm:text-[11px] font-bold text-gray-700 block">১০০% অর্গানিক</span>
               </div>
-              <div className="p-2.5 sm:p-3 bg-[#F8F8F8] rounded-xl text-center">
-                <Truck className="w-5 h-5 text-[#F48721] mx-auto mb-1" />
+              <div className="p-2.5 sm:p-3 bg-[#F4F8F7] rounded-xl text-center">
+                <Truck className="w-5 h-5 text-[#109487] mx-auto mb-1" />
                 <span className="text-[10px] sm:text-[11px] font-bold text-gray-700 block">সারা দেশে ডেলিভারি</span>
               </div>
-              <div className="p-2.5 sm:p-3 bg-[#F8F8F8] rounded-xl text-center">
-                <RotateCcw className="w-5 h-5 text-[#F48721] mx-auto mb-1" />
+              <div className="p-2.5 sm:p-3 bg-[#F4F8F7] rounded-xl text-center">
+                <RotateCcw className="w-5 h-5 text-[#109487] mx-auto mb-1" />
                 <span className="text-[10px] sm:text-[11px] font-bold text-gray-700 block">সহজ রিটার্ন</span>
               </div>
             </div>
@@ -424,7 +424,7 @@ function ProductDetailContent() {
                 >
                   <Minus className="w-4 h-4" />
                 </button>
-                <span className="w-10 text-center font-black text-sm text-[#221E1F]">
+                <span className="w-10 text-center font-black text-sm text-[#10182A]">
                   {quantity}
                 </span>
                 <button
@@ -440,7 +440,7 @@ function ProductDetailContent() {
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className="flex-1 py-3 px-4 sm:px-6 bg-[#FFF7ED] hover:bg-[#ffedd5] text-[#F48721] font-black rounded-full border-2 border-[#F48721] transition flex items-center justify-center gap-2 text-xs sm:text-sm shadow-xs"
+                className="flex-1 py-3 px-4 sm:px-6 bg-[#E6F7F5] hover:bg-[#CCFBF1] text-[#109487] font-black rounded-full border-2 border-[#109487] transition flex items-center justify-center gap-2 text-xs sm:text-sm shadow-xs"
               >
                 <ShoppingCart className="w-4 h-4 shrink-0" />
                 <span>{language === 'bn' ? 'ব্যাগে রাখুন' : 'Add to Bag'}</span>
@@ -451,7 +451,7 @@ function ProductDetailContent() {
             <button
               type="button"
               onClick={handleBuyNow}
-              className="w-full py-3.5 px-6 bg-[#F48721] hover:bg-[#e07515] text-white font-black rounded-full transition text-xs sm:text-sm shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+              className="w-full py-3.5 px-6 bg-[#109487] hover:bg-[#0C7A6F] text-white font-black rounded-full transition text-xs sm:text-sm shadow-md hover:shadow-lg flex items-center justify-center gap-2"
             >
               <span>
                 {language === 'bn'
@@ -475,14 +475,14 @@ function ProductDetailContent() {
           <span className="block text-[10px] text-gray-500 font-semibold">
             {language === 'bn' ? 'মোট মূল্য' : 'Total'}
           </span>
-          <span className="text-base font-black text-[#221E1F]">
+          <span className="text-base font-black text-[#10182A]">
             ৳{(currentPrice * quantity).toFixed(0)}
           </span>
         </div>
         <button
           type="button"
           onClick={handleAddToCart}
-          className="flex-1 py-2.5 px-3 bg-[#FFF7ED] text-[#F48721] border border-[#F48721] font-black text-xs rounded-xl flex items-center justify-center gap-1.5 active:scale-95"
+          className="flex-1 py-2.5 px-3 bg-[#E6F7F5] text-[#109487] border border-[#109487] font-black text-xs rounded-xl flex items-center justify-center gap-1.5 active:scale-95"
         >
           <ShoppingCart className="w-3.5 h-3.5" />
           <span>{language === 'bn' ? 'ব্যাগে রাখুন' : 'Add to Bag'}</span>
@@ -490,7 +490,7 @@ function ProductDetailContent() {
         <button
           type="button"
           onClick={handleBuyNow}
-          className="flex-1 py-2.5 px-3 bg-[#F48721] text-white font-black text-xs rounded-xl active:scale-95 shadow-sm"
+          className="flex-1 py-2.5 px-3 bg-[#109487] text-white font-black text-xs rounded-xl active:scale-95 shadow-sm"
         >
           {language === 'bn' ? 'অর্ডার করুন' : 'Order Now'}
         </button>

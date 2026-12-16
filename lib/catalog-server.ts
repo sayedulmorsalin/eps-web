@@ -142,13 +142,15 @@ export async function getCachedCategories(): Promise<{
   };
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export async function getCachedProductById(id: string): Promise<{
   product: Product | null;
   fetched: boolean;
 }> {
   'use cache';
 
-  if (!id || id.length > 64) {
+  if (!id || !UUID_REGEX.test(id)) {
     cacheLife(SHORT_RETRY_CACHE);
     return { product: null, fetched: false };
   }
@@ -156,7 +158,7 @@ export async function getCachedProductById(id: string): Promise<{
   const rows = await fetchSupabaseRest<SupabaseProductRow[]>(
     `/rest/v1/products?select=${encodeURIComponent(
       PRODUCT_DETAIL_COLUMNS
-    )}&id=eq.${encodeURIComponent(id)}&limit=1`
+    )}&id=eq.${encodeURIComponent(id)}&is_active=eq.true&limit=1`
   );
 
   if (!Array.isArray(rows)) {

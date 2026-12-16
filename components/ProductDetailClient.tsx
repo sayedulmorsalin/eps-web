@@ -122,10 +122,18 @@ export function ProductDetailClient({
           return;
         }
         const supabase = getSupabaseClient();
+        const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+        if (!uuidPattern.test(id)) {
+          if (active && FALLBACK_PRODUCTS[id]) {
+            setFetchedProduct(FALLBACK_PRODUCTS[id]);
+          }
+          return;
+        }
         const { data, error } = await supabase
           .from('products')
           .select(PRODUCT_DETAIL_COLUMNS)
           .eq('id', id)
+          .eq('is_active', true)
           .maybeSingle();
 
         if (!active) return;

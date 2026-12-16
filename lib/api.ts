@@ -9,12 +9,15 @@ export const api = axios.create({
   },
 });
 
+let memoryAccessToken: string | null = null;
+
+export function setApiAccessToken(token: string | null) {
+  memoryAccessToken = token;
+}
+
 api.interceptors.request.use((config) => {
-  if (typeof window !== 'undefined') {
-    const token = localStorage.getItem('epsr_token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
+  if (memoryAccessToken) {
+    config.headers.Authorization = `Bearer ${memoryAccessToken}`;
   }
   return config;
 });
@@ -22,9 +25,8 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401 && typeof window !== 'undefined') {
-      localStorage.removeItem('epsr_token');
-      localStorage.removeItem('epsr_user');
+    if (error.response?.status === 401) {
+      memoryAccessToken = null;
     }
     return Promise.reject(error);
   },

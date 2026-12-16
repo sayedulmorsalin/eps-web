@@ -73,14 +73,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     let active = true;
     let unsubscribe: (() => void) | null = null;
 
-    // 1. Restore local cache asynchronously if available
+    // 1. Restore cached user display profile asynchronously (never persist JWTs in localStorage)
     Promise.resolve().then(() => {
       if (!active) return;
       try {
-        const savedToken = localStorage.getItem('epsr_token');
+        localStorage.removeItem('epsr_token');
         const savedUser = localStorage.getItem('epsr_user');
-        if (savedToken && savedUser) {
-          setToken(savedToken);
+        if (savedUser && typeof document !== 'undefined' && document.cookie.includes('sb-')) {
           setUser(JSON.parse(savedUser));
         }
       } catch (e) {
@@ -97,12 +96,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return;
         }
 
-        const hasCookieOrToken =
-          typeof document !== 'undefined' &&
-          (document.cookie.includes('sb-') || Boolean(localStorage.getItem('epsr_token')));
+        const hasCookie =
+          typeof document !== 'undefined' && document.cookie.includes('sb-');
 
         const supabase = getSupabaseClient();
-        if (hasCookieOrToken) {
+        if (hasCookie) {
           try {
             const {
               data: { session },
@@ -112,9 +110,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             setSupabaseUser(session?.user ?? null);
             if (session?.access_token) {
               setToken(session.access_token);
-              try {
-                localStorage.setItem('epsr_token', session.access_token);
-              } catch {}
               if (session.user) {
                 const profile = await fetchProfile(session.user.id, session.user.email);
                 const userData: User = profile || {
@@ -122,7 +117,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                   name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'User',
                   email: session.user.email || '',
                   phone: session.user.user_metadata?.phone,
-                  role: session.user.user_metadata?.role || 'customer',
+                  role: 'customer',
                 };
                 if (!active) return;
                 setUser(userData);
@@ -130,12 +125,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                   localStorage.setItem('epsr_user', JSON.stringify(userData));
                 } catch {}
               }
+            } else {
+              setUser(null);
+              try {
+                localStorage.removeItem('epsr_user');
+              } catch {}
             }
           } finally {
             if (active) setLoading(false);
           }
-        } else if (active) {
-          setLoading(false);
+        } else {
+          setUser(null);
+          try {
+            localStorage.removeItem('epsr_user');
+          } catch {}
+          if (active) setLoading(false);
         }
 
         const {
@@ -146,9 +150,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setSupabaseUser(session?.user ?? null);
           if (session) {
             setToken(session.access_token);
-            try {
-              localStorage.setItem('epsr_token', session.access_token);
-            } catch {}
             if (session.user) {
               const profile = await fetchProfile(session.user.id, session.user.email);
               const userData: User = profile || {
@@ -156,7 +157,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'User',
                 email: session.user.email || '',
                 phone: session.user.user_metadata?.phone,
-                role: session.user.user_metadata?.role || 'customer',
+                role: 'customer',
               };
               if (!active) return;
               setUser(userData);
@@ -196,7 +197,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const supabase = getSupabaseClient();
     const { data, error } = await supabase.auth.signInWithPassword({
       email: email.trim(),
-      password: password.trim(),
+      password,
     });
 
     if (error) {
@@ -209,7 +210,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setSupabaseSession(session);
       setSupabaseUser(authUser);
       setToken(session.access_token);
-      localStorage.setItem('epsr_token', session.access_token);
 
       const profile = await fetchProfile(authUser.id, authUser.email);
       const userData: User = profile || {
@@ -217,10 +217,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         name: authUser.user_metadata?.full_name || email.split('@')[0],
         email: authUser.email || email,
         phone: authUser.user_metadata?.phone,
-        role: authUser.user_metadata?.role || 'customer',
+        role: 'customer',
       };
       setUser(userData);
-      localStorage.setItem('epsr_user', JSON.stringify(userData));
+      try {
+        localStorage.setItem('epsr_user', JSON.stringify(userData));
+      } catch {}
       trackAuthEvent('login', email);
     }
   };
@@ -232,12 +234,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const supabase = getSupabaseClient();
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
-      password: password.trim(),
+      password,
       options: {
         data: {
-          full_name: name,
-          phone: phone || '',
-          role: 'customer',
+          full_name: name.trim(),
+          phone: phone?.trim() || '',
         },
       },
     });
@@ -253,17 +254,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (session) {
         setSupabaseSession(session);
         setToken(session.access_token);
-        localStorage.setItem('epsr_token', session.access_token);
       }
       const userData: User = {
         id: authUser.id,
-        name: name,
-        email: authUser.email || email,
-        phone: phone || '',
+        name: name.trim(),
+        email: authUser.email || email.trim(),
+        phone: phone?.trim() || '',
         role: 'customer',
       };
       setUser(userData);
-      localStorage.setItem('epsr_user', JSON.stringify(userData));
+      try {
+        localStorage.setItem('epsr_user', JSON.stringify(userData));
+      } catch {}
       trackAuthEvent('register', email);
     }
   };

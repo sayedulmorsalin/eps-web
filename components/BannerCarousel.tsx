@@ -10,6 +10,19 @@ interface BannerCarouselProps {
   banners: StoreBanner[];
 }
 
+function getSafeBannerLink(rawUrl?: string): { href: string; isExternal: boolean } | null {
+  if (!rawUrl) return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+  if (/^https?:\/\//i.test(trimmed)) {
+    return { href: trimmed, isExternal: true };
+  }
+  if (/^\/(?!\/)/.test(trimmed)) {
+    return { href: trimmed, isExternal: false };
+  }
+  return null;
+}
+
 export function BannerCarousel({ banners }: BannerCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -83,13 +96,13 @@ export function BannerCarousel({ banners }: BannerCarouselProps) {
             </div>
           );
 
-          if (banner.linkUrl) {
-            const isExternal = /^https?:\/\//i.test(banner.linkUrl);
-            if (isExternal) {
+          const safeLink = getSafeBannerLink(banner.linkUrl);
+          if (safeLink) {
+            if (safeLink.isExternal) {
               return (
                 <a
                   key={banner.id}
-                  href={banner.linkUrl}
+                  href={safeLink.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full shrink-0 block"
@@ -101,7 +114,7 @@ export function BannerCarousel({ banners }: BannerCarouselProps) {
             return (
               <Link
                 key={banner.id}
-                href={banner.linkUrl}
+                href={safeLink.href}
                 className="w-full shrink-0 block"
               >
                 {slideContent}

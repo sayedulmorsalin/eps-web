@@ -10,7 +10,8 @@ import { Lock, Mail, Loader2 } from 'lucide-react';
 function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirect = searchParams.get('redirect') || '/';
+  const rawRedirect = searchParams.get('redirect') || '/';
+  const redirect = /^\/(?!\/)/.test(rawRedirect) ? rawRedirect : '/';
   const { login } = useAuth();
 
   const [email, setEmail] = useState('');

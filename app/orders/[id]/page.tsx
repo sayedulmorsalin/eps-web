@@ -41,19 +41,24 @@ interface OrderRecord {
   } | null;
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function OrderTrackingContent() {
   const params = useParams();
   const orderId = params?.id as string;
+  const isValidOrderId = Boolean(orderId && UUID_REGEX.test(orderId));
   const { t } = useLanguage();
 
   const [order, setOrder] = useState<OrderRecord | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isValidOrderId);
   const [riderLocation, setRiderLocation] = useState<{ lat: number; lng: number } | null>(null);
 
   useEffect(() => {
-    if (!orderId) return;
+    if (!isValidOrderId) {
+      return;
+    }
     let active = true;
-    let cleanupChannels: (() => void) | null = null;
+    let cleanupOrderChannel: (() => void) | null = null;
 
     const initTracking = async () => {
       try {
@@ -118,30 +123,8 @@ function OrderTrackingContent() {
           )
           .subscribe();
 
-        // 3. Real-time Supabase subscription for rider location streaming
-        const riderChannel = supabase
-          .channel(`rider-location-${orderId}`)
-          .on(
-            'postgres_changes',
-            {
-              event: 'UPDATE',
-              schema: 'public',
-              table: 'rider_profiles',
-            },
-            (payload: { new?: { current_lat?: number; current_lng?: number } }) => {
-              if (payload.new && payload.new.current_lat && payload.new.current_lng) {
-                setRiderLocation({
-                  lat: Number(payload.new.current_lat),
-                  lng: Number(payload.new.current_lng),
-                });
-              }
-            }
-          )
-          .subscribe();
-
-        cleanupChannels = () => {
+        cleanupOrderChannel = () => {
           supabase.removeChannel(orderChannel);
-          supabase.removeChannel(riderChannel);
         };
       } catch (err) {
         console.error('Order tracking init error:', err);
@@ -153,9 +136,51 @@ function OrderTrackingContent() {
 
     return () => {
       active = false;
-      cleanupChannels?.();
+      cleanupOrderChannel?.();
     };
-  }, [orderId]);
+  }, [isValidOrderId, orderId]);
+
+  const assignedRiderId = order?.rider_id;
+  useEffect(() => {
+    if (!assignedRiderId || !UUID_REGEX.test(assignedRiderId)) return;
+    let active = true;
+    let cleanupRiderChannel: (() => void) | null = null;
+
+    const subscribeRider = async () => {
+      if (!(await ensureSupabaseConfig()) || !active) return;
+      const supabase = getSupabaseClient();
+      const riderChannel = supabase
+        .channel(`rider-location-${assignedRiderId}`)
+        .on(
+          'postgres_changes',
+          {
+            event: 'UPDATE',
+            schema: 'public',
+            table: 'rider_profiles',
+            filter: `id=eq.${assignedRiderId}`,
+          },
+          (payload: { new?: { current_lat?: number; current_lng?: number } }) => {
+            if (payload.new && payload.new.current_lat && payload.new.current_lng) {
+              setRiderLocation({
+                lat: Number(payload.new.current_lat),
+                lng: Number(payload.new.current_lng),
+              });
+            }
+          }
+        )
+        .subscribe();
+
+      cleanupRiderChannel = () => {
+        supabase.removeChannel(riderChannel);
+      };
+    };
+
+    void subscribeRider();
+    return () => {
+      active = false;
+      cleanupRiderChannel?.();
+    };
+  }, [assignedRiderId]);
 
   if (loading) {
     return (
@@ -399,7 +424,7 @@ function OrderTrackingContent() {
                 </div>
               </div>
               <a
-                href={`tel:${order.rider.user?.phone || '+8801700000002'}`}
+                href={`tel:${(order.rider.user?.phone || '+8801700000002').replace(/[^+\d]/g, '')}`}
                 className="p-3 bg-[#E6F7F5] hover:bg-[#CCFBF1] text-[#109487] rounded-full transition"
                 title={t('call_rider')}
               >

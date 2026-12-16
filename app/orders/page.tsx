@@ -36,11 +36,12 @@ const STATUS_LABELS: Record<string, string> = {
 
 export default function OrdersPage() {
   const router = useRouter();
-  const { token } = useAuth();
+  const { token, loading: authLoading } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!token) {
       router.push('/login?redirect=/orders');
       return;
@@ -79,7 +80,7 @@ export default function OrdersPage() {
     };
 
     loadMyOrders();
-  }, [token, router]);
+  }, [authLoading, token, router]);
 
   return (
     <div className="min-h-screen bg-[#F4F8F7] py-5 sm:py-8 px-3 sm:px-4">

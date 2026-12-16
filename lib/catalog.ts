@@ -281,7 +281,10 @@ export async function fetchFilteredProductsClient(options: ProductQueryOptions):
       .eq('is_active', true);
 
     if (search) {
-      query = query.or(`name_en.ilike.%${search}%,name_bn.ilike.%${search}%`);
+      const safeSearch = search.replace(/[,().*%:\\]/g, ' ').trim().slice(0, 80);
+      if (safeSearch) {
+        query = query.or(`name_en.ilike.%${safeSearch}%,name_bn.ilike.%${safeSearch}%`);
+      }
     }
     if (categoryId) {
       query = query.eq('category_id', categoryId);

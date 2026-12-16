@@ -20,6 +20,7 @@ export default function CheckoutPage() {
   const phone = phoneInput ?? user?.phone ?? '';
   const [address, setAddress] = useState('');
   const [promoCode, setPromoCode] = useState('');
+  const [appliedPromoCode, setAppliedPromoCode] = useState<string | null>(null);
   const [promoDiscount, setPromoDiscount] = useState(0);
   const [promoError, setPromoError] = useState('');
   const [promoSuccess, setPromoSuccess] = useState('');
@@ -61,52 +62,44 @@ export default function CheckoutPage() {
     try {
       const codeClean = promoCode.trim().toUpperCase();
       if (!(await ensureSupabaseConfig())) {
-        if (codeClean === 'EID20') {
-          const discount = (subtotal * 20) / 100;
-          setPromoDiscount(discount);
-          setPromoSuccess(`প্রমো কোড প্রয়োগ হয়েছে! ছাড়: ৳${discount.toFixed(0)}`);
-        } else if (codeClean === 'EPSR10') {
-          const discount = (subtotal * 10) / 100;
-          setPromoDiscount(discount);
-          setPromoSuccess(`প্রমো কোড প্রয়োগ হয়েছে! ছাড়: ৳${discount.toFixed(0)}`);
-        } else {
-          setPromoError('অবৈধ বা মেয়াদোত্তীর্ণ প্রমো কোড');
-          setPromoDiscount(0);
-        }
+        setPromoError('সার্ভার কনফিগারেশন পাওয়া যায়নি।');
+        setPromoDiscount(0);
+        setAppliedPromoCode(null);
         return;
       }
-      const supabase = getSupabaseClient();
-      const { data } = await supabase
-        .from('promo_codes')
-        .select('*')
-        .ilike('code', codeClean)
-        .eq('is_active', true)
-        .maybeSingle();
 
-      if (data) {
-        let discount = 0;
-        if (data.discount_type === 'percentage') {
-          discount = (subtotal * Number(data.discount_value)) / 100;
-        } else {
-          discount = Number(data.discount_value);
-        }
+      const supabase = getSupabaseClient();
+      const { data, error: rpcError } = await supabase.rpc('validate_promo_code', {
+        p_code: codeClean,
+        p_subtotal: subtotal,
+      });
+
+      const res = data as {
+        valid?: boolean;
+        code?: string;
+        discount?: number | string;
+        reason?: string;
+        min_order_value?: number | string;
+      } | null;
+
+      if (!rpcError && res?.valid) {
+        const discount = Number(res.discount ?? 0);
         setPromoDiscount(discount);
+        setAppliedPromoCode(res.code || codeClean);
         setPromoSuccess(`প্রমো কোড প্রয়োগ হয়েছে! ছাড়: ৳${discount.toFixed(0)}`);
-      } else if (codeClean === 'EID20') {
-        const discount = (subtotal * 20) / 100;
-        setPromoDiscount(discount);
-        setPromoSuccess(`প্রমো কোড প্রয়োগ হয়েছে! ছাড়: ৳${discount.toFixed(0)}`);
-      } else if (codeClean === 'EPSR10') {
-        const discount = (subtotal * 10) / 100;
-        setPromoDiscount(discount);
-        setPromoSuccess(`প্রমো কোড প্রয়োগ হয়েছে! ছাড়: ৳${discount.toFixed(0)}`);
+      } else if (res?.reason === 'min_order_not_met' && res.min_order_value) {
+        setPromoError(`এই প্রমো কোড ব্যবহার করতে কমপক্ষে ৳${Number(res.min_order_value).toFixed(0)} অর্ডার করতে হবে`);
+        setPromoDiscount(0);
+        setAppliedPromoCode(null);
       } else {
         setPromoError('অবৈধ বা মেয়াদোত্তীর্ণ প্রমো কোড');
         setPromoDiscount(0);
+        setAppliedPromoCode(null);
       }
     } catch {
       setPromoError('অবৈধ প্রমো কোড');
       setPromoDiscount(0);
+      setAppliedPromoCode(null);
     } finally {
       setPromoLoading(false);
     }
@@ -128,62 +121,53 @@ export default function CheckoutPage() {
         return;
       }
       const supabase = getSupabaseClient();
-      
+      const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
       // Validate that all cart items map to real UUID products before creating order
-      const validItems = items.filter((i) => i.id.length === 36);
+      const validItems = items.filter((i) => uuidPattern.test(i.id));
       if (validItems.length === 0 || validItems.length !== items.length) {
         throw new Error('কার্টের কিছু পণ্য পুরোনো অফলাইন ডেটা থেকে এসেছে। অনুগ্রহ করে পণ্য তালিকা রিফ্রেশ করে আবার যোগ করুন।');
       }
 
-      // Fetch default vendor if exists
-      let vendorId = '00000000-0000-0000-0000-000000000001';
-      const { data: vData } = await supabase.from('vendors').select('id').limit(1).maybeSingle();
+      // Fetch default active vendor if exists
+      let vendorId: string | null = null;
+      const { data: vData } = await supabase
+        .from('vendors')
+        .select('id')
+        .eq('is_active', true)
+        .limit(1)
+        .maybeSingle();
       if (vData?.id) {
         vendorId = vData.id;
       }
 
-      // Insert Order directly into Supabase
-      const { data: orderData, error: orderErr } = await supabase
-        .from('orders')
-        .insert({
-          customer_id: user?.id,
-          vendor_id: vendorId,
-          delivery_address: address,
-          delivery_lat: 24.3785,
-          delivery_lng: 88.6012,
-          subtotal: subtotal,
-          discount: promoDiscount,
-          delivery_fee: 0,
-          total: finalTotal,
-          payment_method: 'cod',
-          notes: `Phone: ${phone} | Customer: ${name}`,
-          status: 'pending',
-        })
-        .select()
-        .single();
+      // Create order atomically on server (computes authoritative prices, stock & promo)
+      const { data: orderData, error: orderErr } = await supabase.rpc('create_order', {
+        p_vendor_id: vendorId,
+        p_delivery_address: address.trim(),
+        p_delivery_lat: 24.3785,
+        p_delivery_lng: 88.6012,
+        p_promo_code: appliedPromoCode,
+        p_notes: `Phone: ${phone.trim()} | Customer: ${name.trim()}`,
+        p_items: validItems.map((i) => ({
+          product_id: i.id,
+          quantity: i.quantity,
+        })),
+      });
 
       if (orderErr) {
         throw new Error(orderErr.message);
       }
 
-      // Insert Order Items
-      if (orderData?.id && validItems.length > 0) {
-        const orderItems = validItems.map((i) => ({
-          order_id: orderData.id,
-          product_id: i.id,
-          quantity: i.quantity,
-          unit_price: i.discountedPrice || i.price,
-          total_price: (i.discountedPrice || i.price) * i.quantity,
-        }));
-        const { error: itemsErr } = await supabase.from('order_items').insert(orderItems);
-        if (itemsErr) {
-          throw new Error(itemsErr.message);
-        }
+      const created = orderData as { id?: string; total?: number | string } | null;
+      if (!created?.id) {
+        throw new Error('অর্ডার আইডি পাওয়া যায়নি।');
       }
 
+      const authoritativeTotal = Number(created.total ?? finalTotal);
       clearCart();
-      trackOrderPlaced(orderData?.id || '', finalTotal, 'COD');
-      router.push('/orders/' + (orderData?.id || ''));
+      trackOrderPlaced(created.id, authoritativeTotal, 'COD');
+      router.push('/orders/' + created.id);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'অর্ডার সম্পন্ন হয়নি। পুনরায় চেষ্টা করুন।';
       setError(msg);
@@ -245,7 +229,14 @@ export default function CheckoutPage() {
                 <input
                   type="text"
                   value={promoCode}
-                  onChange={(e) => setPromoCode(e.target.value)}
+                  onChange={(e) => {
+                    setPromoCode(e.target.value);
+                    if (appliedPromoCode) {
+                      setAppliedPromoCode(null);
+                      setPromoDiscount(0);
+                      setPromoSuccess('');
+                    }
+                  }}
                   placeholder="প্রমো কোড লিখুন"
                   className="flex-1 min-w-0 border border-gray-200 rounded-xl px-3.5 sm:px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#109487] focus:ring-1 focus:ring-[#109487] transition"
                 />

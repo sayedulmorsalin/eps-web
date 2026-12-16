@@ -170,3 +170,26 @@ export async function getCachedProductById(id: string): Promise<{
     fetched: true,
   };
 }
+
+export async function getCachedSitemapProducts(): Promise<
+  Array<{ id: string; updatedAt?: string }>
+> {
+  'use cache';
+
+  const rows = await fetchSupabaseRest<
+    Array<{ id: string; updated_at?: string | null; created_at?: string | null }>
+  >(
+    '/rest/v1/products?select=id,updated_at,created_at&is_active=eq.true&order=created_at.desc&limit=500'
+  );
+
+  if (!Array.isArray(rows)) {
+    cacheLife(SHORT_RETRY_CACHE);
+    return [];
+  }
+
+  cacheLife('hours');
+  return rows.map((row) => ({
+    id: row.id,
+    updatedAt: row.updated_at || row.created_at || undefined,
+  }));
+}

@@ -1,19 +1,45 @@
 import React, { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { ProductsClient } from '../../components/ProductsClient';
 import { ProductCardSkeleton } from '../../components/LoadingSkeleton';
 import { getCachedAllProducts, getCachedCategories } from '../../lib/catalog-server';
+import { buildProductsCollectionJsonLd, getSiteUrl, serializeJsonLd } from '../../lib/seo';
+
+export const metadata: Metadata = {
+  title: 'সকল গ্রোসারি ও নিত্যপণ্য | Fresh Groceries Catalog',
+  description:
+    'তাজা শাকসবজি, চাল-ডাল, সয়াবিন ও সরিষার তেল, ফার্মের ডিম, খাঁটি দুধ, মাছ-মাংস ও মসলা — রাজশাহী জুড়ে দ্রুত হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি।',
+  alternates: {
+    canonical: '/products',
+  },
+  openGraph: {
+    title: 'সকল গ্রোসারি পণ্য | EPSR — Easy Product Service Rajshahi',
+    description:
+      'রাজশাহী অনলাইন গ্রোসারি সুপারশপ — প্রতিদিনের নিত্যপ্রয়োজনীয় বিশুদ্ধ পণ্য ক্যাটাগরি অনুযায়ী ব্রাউজ করুন।',
+    url: '/products',
+  },
+};
 
 async function ProductsData() {
   const [{ products, fetched: productsFetched }, { categories, fetched: categoriesFetched }] =
     await Promise.all([getCachedAllProducts(), getCachedCategories()]);
 
+  const siteUrl = getSiteUrl();
+  const collectionJsonLd = serializeJsonLd(buildProductsCollectionJsonLd(siteUrl, products));
+
   return (
-    <ProductsClient
-      initialProducts={products}
-      initialProductsFetched={productsFetched}
-      initialCategories={categories}
-      initialCategoriesFetched={categoriesFetched}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: collectionJsonLd }}
+      />
+      <ProductsClient
+        initialProducts={products}
+        initialProductsFetched={productsFetched}
+        initialCategories={categories}
+        initialCategoriesFetched={categoriesFetched}
+      />
+    </>
   );
 }
 

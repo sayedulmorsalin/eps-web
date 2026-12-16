@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { ProductCard, type Product } from './ProductCard';
@@ -28,19 +28,44 @@ interface ProductsClientProps {
   initialCategoriesFetched: boolean;
 }
 
+function SearchParamsSync({
+  onParamsChange,
+}: {
+  onParamsChange: (search: string, categoryId: string) => void;
+}) {
+  const searchParams = useSearchParams();
+  const urlSearch = searchParams.get('search') || '';
+  const urlCategory = searchParams.get('categoryId') || '';
+
+  useEffect(() => {
+    onParamsChange(urlSearch, urlCategory);
+  }, [urlSearch, urlCategory, onParamsChange]);
+
+  return null;
+}
+
 export function ProductsClient({
   initialProducts,
   initialProductsFetched,
   initialCategories,
   initialCategoriesFetched,
 }: ProductsClientProps) {
-  const searchParams = useSearchParams();
   const { language } = useLanguage();
 
-  const [search, setSearch] = useState(searchParams.get('search') || '');
-  const [debouncedSearch, setDebouncedSearch] = useState(search);
-  const [selectedCategory, setSelectedCategory] = useState(searchParams.get('categoryId') || '');
+  const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
   const [sortBy, setSortBy] = useState('newest');
+
+  const handleParamsChange = useCallback((urlSearch: string, urlCategory: string) => {
+    if (urlSearch) {
+      setSearch(urlSearch);
+      setDebouncedSearch(urlSearch);
+    }
+    if (urlCategory) {
+      setSelectedCategory(urlCategory);
+    }
+  }, []);
 
   const cleanSearch = debouncedSearch.trim();
   const requestKey = `list:${selectedCategory}:${sortBy}:${cleanSearch.toLowerCase()}`;
@@ -137,6 +162,18 @@ export function ProductsClient({
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-4 sm:space-y-6">
+      <Suspense fallback={null}>
+        <SearchParamsSync onParamsChange={handleParamsChange} />
+      </Suspense>
+      <div className="flex items-baseline justify-between gap-2">
+        <h1 className="text-lg sm:text-2xl font-black text-[#10182A]">
+          {language === 'bn' ? 'সকল গ্রোসারি ও নিত্যপণ্য' : 'All Grocery Products'}
+        </h1>
+        <span className="text-xs font-bold text-gray-500">
+          {language === 'bn' ? 'রাজশাহী হোম ডেলিভারি' : 'Rajshahi Delivery'}
+        </span>
+      </div>
+
       {/* Filter / Search Bar */}
       <div className="bg-white p-3 sm:p-4 rounded-2xl border border-gray-100 shadow-xs space-y-3 md:space-y-0 md:flex md:flex-wrap md:items-center md:justify-between md:gap-4">
         <div className="relative w-full md:flex-1 md:min-w-[220px]">
@@ -213,6 +250,7 @@ export function ProductsClient({
         </div>
       </div>
 
+      <h2 className="sr-only">পণ্য তালিকা</h2>
       {loading ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
           {Array.from({ length: 8 }).map((_, idx) => (

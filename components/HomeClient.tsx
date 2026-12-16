@@ -100,17 +100,22 @@ export function HomeClient({
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-10">
+      <h1 className="sr-only">
+        EPSR — Easy Product Service Rajshahi | রাজশাহীর অনলাইন গ্রোসারি ও সুপারশপ
+      </h1>
+
       {/* Uploaded Storefront Banner Carousel */}
       <BannerCarousel banners={banners} />
 
       {/* Trust Highlights - Compact on Mobile */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4" aria-label="Store Highlights">
+        <h2 className="sr-only">EPSR সেবা বৈশিষ্ট্য</h2>
         <div className="p-3 sm:p-4 bg-white rounded-2xl border border-gray-100 flex items-center gap-2.5 sm:gap-3 shadow-xs">
           <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#E6F7F5] flex items-center justify-center text-[#109487] shrink-0 font-bold text-lg sm:text-xl">
             🌾
           </div>
           <div className="min-w-0">
-            <h4 className="font-extrabold text-[11px] sm:text-xs text-gray-900 line-clamp-1">{t('best_price')}</h4>
+            <h3 className="font-extrabold text-[11px] sm:text-xs text-gray-900 line-clamp-1">{t('best_price')}</h3>
             <p className="text-[10px] sm:text-[11px] text-gray-500 line-clamp-1">ভেজালমুক্ত প্রাকৃতিক খাদ্যপণ্য</p>
           </div>
         </div>
@@ -120,7 +125,7 @@ export function HomeClient({
             💵
           </div>
           <div className="min-w-0">
-            <h4 className="font-extrabold text-[11px] sm:text-xs text-gray-900 line-clamp-1">{t('cash_on_delivery')}</h4>
+            <h3 className="font-extrabold text-[11px] sm:text-xs text-gray-900 line-clamp-1">{t('cash_on_delivery')}</h3>
             <p className="text-[10px] sm:text-[11px] text-gray-500 line-clamp-1">পণ্য দেখে মূল্য পরিশোধ করুন</p>
           </div>
         </div>
@@ -130,7 +135,7 @@ export function HomeClient({
             🚚
           </div>
           <div className="min-w-0">
-            <h4 className="font-extrabold text-[11px] sm:text-xs text-gray-900 line-clamp-1">{t('delivery_guarantee')}</h4>
+            <h3 className="font-extrabold text-[11px] sm:text-xs text-gray-900 line-clamp-1">{t('delivery_guarantee')}</h3>
             <p className="text-[10px] sm:text-[11px] text-gray-500 line-clamp-1">দ্রুত হোম ডেলিভারি</p>
           </div>
         </div>
@@ -140,7 +145,7 @@ export function HomeClient({
             ⭐
           </div>
           <div className="min-w-0">
-            <h4 className="font-extrabold text-[11px] sm:text-xs text-gray-900 line-clamp-1">বিশ্বস্ত কাস্টমার রিভিউ</h4>
+            <h3 className="font-extrabold text-[11px] sm:text-xs text-gray-900 line-clamp-1">বিশ্বস্ত কাস্টমার রিভিউ</h3>
             <p className="text-[10px] sm:text-[11px] text-gray-500 line-clamp-1">হাজারো পরিবারের সন্তুষ্টি</p>
           </div>
         </div>

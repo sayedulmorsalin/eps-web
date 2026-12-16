@@ -9,6 +9,14 @@ import { CartDrawer } from '../components/CartDrawer';
 import { Footer } from '../components/Footer';
 import { MobileBottomNav } from '../components/MobileBottomNav';
 import { RuntimeConfigScript } from '../components/RuntimeConfigScript';
+import {
+  buildStoreJsonLd,
+  DEFAULT_DESCRIPTION,
+  getSiteMetadataBase,
+  getSiteUrl,
+  serializeJsonLd,
+  SITE_NAME,
+} from '../lib/seo';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -18,24 +26,72 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  title: 'EPSR — Easy Product Service Rajshahi | রাজশাহীর অনলাইন গ্রোসারি ও সুপারশপ',
-  description:
-    'EPSR (Easy Product Service Rajshahi) — রাজশাহীর সেরা অনলাইন গ্রোসারি শপ। তাজা শাকসবজি, চাল-ডাল, সয়াবিন ও সরিষার তেল, ডিম, খাঁটি দুধ, মাছ-মাংস ও নিত্যপ্রয়োজনীয় মুদি পণ্য সরাসরি আপনার বাসায় ৬০ মিনিটে হোম ডেলিভারি। ক্যাশ অন ডেলিভারি সুবিধা।',
+  metadataBase: getSiteMetadataBase(),
+  title: {
+    default: `${SITE_NAME} | রাজশাহীর অনলাইন গ্রোসারি ও সুপারশপ`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  keywords: [
+    'EPSR',
+    'Easy Product Service Rajshahi',
+    'Rajshahi online grocery',
+    'রাজশাহী অনলাইন গ্রোসারি',
+    'রাজশাহী মুদি দোকান',
+    'গোল আলু',
+    'মিনিকেট চাল',
+    'সয়াবিন তেল',
+    'সরিষার তেল',
+    'ফার্মের ডিম',
+    'তাজা শাকসবজি',
+    'grocery home delivery Rajshahi',
+    'cash on delivery grocery Bangladesh',
+  ],
+  authors: [{ name: 'EPSR Team' }],
+  creator: 'EPSR',
+  publisher: 'EPSR',
+  applicationName: 'EPSR',
+  alternates: {
+    canonical: './',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   icons: {
     icon: '/favicon-32x32.png',
     shortcut: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'EPSR — Easy Product Service Rajshahi',
+    type: 'website',
+    locale: 'bn_BD',
+    alternateLocale: ['en_US'],
+    siteName: SITE_NAME,
+    url: '/',
+    title: `${SITE_NAME} | রাজশাহীর অনলাইন গ্রোসারি ও সুপারশপ`,
     description:
       'রাজশাহীর সেরা অনলাইন গ্রোসারি ও সুপারশপ — তাজা ও খাঁটি নিত্যপণ্য দ্রুত হোম ডেলিভারি।',
-    images: ['/epsr-logo.jpg'],
+    images: [
+      {
+        url: '/epsr-logo.jpg',
+        width: 1200,
+        height: 630,
+        alt: SITE_NAME,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'EPSR — Easy Product Service Rajshahi',
+    title: SITE_NAME,
+    description: DEFAULT_DESCRIPTION,
     images: ['/epsr-logo.jpg'],
   },
 };
@@ -45,6 +101,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const siteUrl = getSiteUrl();
+  const storeJsonLd = serializeJsonLd(buildStoreJsonLd(siteUrl));
   let supabaseOrigin: string | null = null;
   try {
     const configuredUrl =
@@ -65,6 +123,10 @@ export default function RootLayout({
             <link rel="dns-prefetch" href={supabaseOrigin} />
           </>
         )}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: storeJsonLd }}
+        />
       </head>
       <body className="min-h-full flex flex-col bg-[#F4F8F7] text-[#10182A] overflow-x-hidden">
         <Suspense fallback={null}>

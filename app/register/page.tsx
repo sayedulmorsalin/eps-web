@@ -46,7 +46,7 @@ function RegisterContent() {
           <div className="w-14 h-14 rounded-2xl bg-white overflow-hidden mx-auto shadow-md border border-[#109487]/30">
             <Image src="/epsr-icon.png" alt="EPSR" width={56} height={56} className="w-full h-full object-cover" />
           </div>
-          <h2 className="text-2xl font-black text-[#10182A]">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+          <h1 className="text-2xl font-black text-[#10182A]">নতুন অ্যাকাউন্ট তৈরি করুন</h1>
           <p className="text-xs text-gray-500">
             EPSR (Easy Product Service Rajshahi) পরিবারে যোগ দিন এবং নিশ্চিন্তে সেবা নিন
           </p>

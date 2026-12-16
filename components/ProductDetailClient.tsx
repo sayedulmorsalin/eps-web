@@ -300,9 +300,9 @@ export function ProductDetailClient({
 
             {desc && (
               <div className="pt-2 border-t border-gray-100">
-                <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
+                <h2 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
                   {language === 'bn' ? 'পণ্যের বিবরণ' : 'Description'}
-                </h3>
+                </h2>
                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">{desc}</p>
               </div>
             )}

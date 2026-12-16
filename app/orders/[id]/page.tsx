@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { getSupabaseClient } from '../../../lib/supabase/client';
+import { ensureSupabaseConfig, getSupabaseClient } from '../../../lib/supabase/client';
 import { useLanguage } from '../../../context/LanguageContext';
 import {
   CheckCircle2,
@@ -52,90 +52,108 @@ function OrderTrackingContent() {
 
   useEffect(() => {
     if (!orderId) return;
+    let active = true;
+    let cleanupChannels: (() => void) | null = null;
 
-    const supabase = getSupabaseClient();
-
-    // 1. Initial Order Fetch from Supabase
-    const fetchOrderData = async () => {
+    const initTracking = async () => {
       try {
-        const { data, error } = await supabase
-          .from('orders')
-          .select('*, items:order_items(*, product:products(*))')
-          .eq('id', orderId)
-          .maybeSingle();
+        if (!(await ensureSupabaseConfig()) || !active) {
+          if (active) setLoading(false);
+          return;
+        }
+        const supabase = getSupabaseClient();
 
-        if (error) throw error;
-        if (data) {
-          setOrder(data);
-          if (data.rider_id) {
-            const { data: rProfile } = await supabase
-              .from('rider_profiles')
-              .select('current_lat, current_lng')
-              .eq('id', data.rider_id)
-              .maybeSingle();
+        // 1. Initial Order Fetch from Supabase
+        try {
+          const { data, error } = await supabase
+            .from('orders')
+            .select('*, items:order_items(*, product:products(*))')
+            .eq('id', orderId)
+            .maybeSingle();
 
-            if (rProfile?.current_lat && rProfile?.current_lng) {
-              setRiderLocation({
-                lat: rProfile.current_lat,
-                lng: rProfile.current_lng,
-              });
+          if (error) throw error;
+          if (active && data) {
+            setOrder(data);
+            if (data.rider_id) {
+              const { data: rProfile } = await supabase
+                .from('rider_profiles')
+                .select('current_lat, current_lng')
+                .eq('id', data.rider_id)
+                .maybeSingle();
+
+              if (active && rProfile?.current_lat && rProfile?.current_lng) {
+                setRiderLocation({
+                  lat: rProfile.current_lat,
+                  lng: rProfile.current_lng,
+                });
+              }
             }
           }
+        } catch (err) {
+          console.error('Error fetching order details:', err);
+        } finally {
+          if (active) setLoading(false);
         }
+
+        if (!active) return;
+
+        // 2. Real-time Supabase subscription for order status updates
+        const orderChannel = supabase
+          .channel(`order-track-${orderId}`)
+          .on(
+            'postgres_changes',
+            {
+              event: 'UPDATE',
+              schema: 'public',
+              table: 'orders',
+              filter: `id=eq.${orderId}`,
+            },
+            (payload: { new?: Partial<OrderRecord> }) => {
+              if (payload.new) {
+                setOrder((prev) =>
+                  prev ? { ...prev, ...payload.new } : null,
+                );
+              }
+            }
+          )
+          .subscribe();
+
+        // 3. Real-time Supabase subscription for rider location streaming
+        const riderChannel = supabase
+          .channel(`rider-location-${orderId}`)
+          .on(
+            'postgres_changes',
+            {
+              event: 'UPDATE',
+              schema: 'public',
+              table: 'rider_profiles',
+            },
+            (payload: { new?: { current_lat?: number; current_lng?: number } }) => {
+              if (payload.new && payload.new.current_lat && payload.new.current_lng) {
+                setRiderLocation({
+                  lat: Number(payload.new.current_lat),
+                  lng: Number(payload.new.current_lng),
+                });
+              }
+            }
+          )
+          .subscribe();
+
+        cleanupChannels = () => {
+          supabase.removeChannel(orderChannel);
+          supabase.removeChannel(riderChannel);
+        };
       } catch (err) {
-        console.error('Error fetching order details:', err);
-      } finally {
-        setLoading(false);
+        console.error('Order tracking init error:', err);
+        if (active) setLoading(false);
       }
     };
 
-    fetchOrderData();
-
-    // 2. Real-time Supabase subscription for order status updates
-    const orderChannel = supabase
-      .channel(`order-track-${orderId}`)
-      .on(
-        'postgres_changes',
-        {
-          event: 'UPDATE',
-          schema: 'public',
-          table: 'orders',
-          filter: `id=eq.${orderId}`,
-        },
-        (payload) => {
-          if (payload.new) {
-            setOrder((prev) =>
-              prev ? { ...prev, ...(payload.new as Partial<OrderRecord>) } : null,
-            );
-          }
-        }
-      )
-      .subscribe();
-
-    // 3. Real-time Supabase subscription for rider location streaming
-    const riderChannel = supabase
-      .channel(`rider-location-${orderId}`)
-      .on(
-        'postgres_changes',
-        {
-          event: 'UPDATE',
-          schema: 'public',
-          table: 'rider_profiles',
-        },
-        (payload) => {
-          if (payload.new && payload.new.current_lat && payload.new.current_lng) {
-            setRiderLocation({
-              lat: Number(payload.new.current_lat),
-              lng: Number(payload.new.current_lng),
-            });
-          }
-        }
-      )
-      .subscribe();
+    void initTracking();
 
     return () => {
-      supabase.removeChannel(orderChannel);
-      supabase.removeChannel(riderChannel);
+      active = false;
+      cleanupChannels?.();
     };
   }, [orderId]);
 

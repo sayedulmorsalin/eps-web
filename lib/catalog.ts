@@ -1,5 +1,5 @@
 import type { Product } from '../components/ProductCard';
-import { getSupabaseClient } from './supabase/client';
+import { ensureSupabaseConfig, getSupabaseClient } from './supabase/client';
 
 export interface CategoryItem {
   id: string;
@@ -172,6 +172,7 @@ export async function fetchHomeProductsClient(): Promise<Product[]> {
   if (existing) return existing;
 
   const request = (async () => {
+    if (!(await ensureSupabaseConfig())) return [];
     const supabase = getSupabaseClient();
     const { data, error } = await supabase
       .from('products')
@@ -213,6 +214,7 @@ export async function fetchFilteredProductsClient(options: ProductQueryOptions):
   if (existing) return existing;
 
   const request = (async () => {
+    if (!(await ensureSupabaseConfig())) return [];
     const supabase = getSupabaseClient();
     let query = supabase
       .from('products')
@@ -267,6 +269,7 @@ export async function fetchCategoriesClient(): Promise<CategoryItem[]> {
   if (inFlightCategories) return inFlightCategories;
 
   inFlightCategories = (async () => {
+    if (!(await ensureSupabaseConfig())) return categoriesCache?.data || EPSR_CATEGORIES;
     const supabase = getSupabaseClient();
     const { data, error } = await supabase
       .from('categories')

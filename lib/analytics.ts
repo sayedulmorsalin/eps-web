@@ -1,4 +1,4 @@
-import { getSupabaseClient } from './supabase/client';
+import { ensureSupabaseConfig, getSupabaseClient } from './supabase/client';
 
 export interface AnalyticsEventParams {
   eventName: string;
@@ -75,6 +75,7 @@ export async function trackEvent({
   if (typeof window === 'undefined') return;
 
   try {
+    if (!(await ensureSupabaseConfig())) return;
     const supabase = getSupabaseClient();
     const visitorId = getVisitorId();
     const sessionId = getSessionId();

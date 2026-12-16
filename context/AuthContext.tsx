@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { getSupabaseClient } from '../lib/supabase/client';
+import { ensureSupabaseConfig, getSupabaseClient, hasSupabaseConfig } from '../lib/supabase/client';
 import { trackAuthEvent } from '../lib/analytics';
 import type { User as SupabaseUser, Session as SupabaseSession } from '@supabase/supabase-js';
 
@@ -45,6 +45,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const fetchProfile = useCallback(async (userId: string, email?: string): Promise<User | null> => {
     try {
+      if (!(await ensureSupabaseConfig())) return null;
       const supabase = getSupabaseClient();
       const { data: profile } = await supabase
         .from('profiles')
@@ -70,80 +71,120 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     let active = true;
+    let unsubscribe: (() => void) | null = null;
+
     // 1. Restore local cache asynchronously if available
     Promise.resolve().then(() => {
       if (!active) return;
-      const savedToken = localStorage.getItem('epsr_token');
-      const savedUser = localStorage.getItem('epsr_user');
-      if (savedToken && savedUser) {
-        setToken(savedToken);
-        try {
+      try {
+        const savedToken = localStorage.getItem('epsr_token');
+        const savedUser = localStorage.getItem('epsr_user');
+        if (savedToken && savedUser) {
+          setToken(savedToken);
           setUser(JSON.parse(savedUser));
-        } catch (e) {
-          console.error('Error parsing stored user:', e);
         }
+      } catch (e) {
+        console.error('Error restoring stored user:', e);
       }
     });
 
-    // 2. Direct Supabase Session & Realtime Auth state
-    const supabase = getSupabaseClient();
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      setSupabaseSession(session);
-      setSupabaseUser(session?.user ?? null);
-      if (session?.access_token) {
-        setToken(session.access_token);
-        localStorage.setItem('epsr_token', session.access_token);
-        if (session.user) {
-          const profile = await fetchProfile(session.user.id, session.user.email);
-          const userData: User = profile || {
-            id: session.user.id,
-            name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'User',
-            email: session.user.email || '',
-            phone: session.user.user_metadata?.phone,
-            role: session.user.user_metadata?.role || 'customer',
-          };
-          setUser(userData);
-          localStorage.setItem('epsr_user', JSON.stringify(userData));
+    // 2. Direct Supabase Session & Realtime Auth state (guarded so missing env never crashes UI)
+    const initAuth = async () => {
+      try {
+        const ready = await ensureSupabaseConfig();
+        if (!active || !ready) {
+          if (active) setLoading(false);
+          return;
         }
-      }
-      setLoading(false);
-    }).catch(() => {
-      setLoading(false);
-    });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
-      setSupabaseSession(session);
-      setSupabaseUser(session?.user ?? null);
-      if (session) {
-        setToken(session.access_token);
-        localStorage.setItem('epsr_token', session.access_token);
-        if (session.user) {
-          const profile = await fetchProfile(session.user.id, session.user.email);
-          const userData: User = profile || {
-            id: session.user.id,
-            name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'User',
-            email: session.user.email || '',
-            phone: session.user.user_metadata?.phone,
-            role: session.user.user_metadata?.role || 'customer',
-          };
-          setUser(userData);
-          localStorage.setItem('epsr_user', JSON.stringify(userData));
+        const supabase = getSupabaseClient();
+        try {
+          const {
+            data: { session },
+          } = await supabase.auth.getSession();
+          if (!active) return;
+          setSupabaseSession(session);
+          setSupabaseUser(session?.user ?? null);
+          if (session?.access_token) {
+            setToken(session.access_token);
+            try {
+              localStorage.setItem('epsr_token', session.access_token);
+            } catch {}
+            if (session.user) {
+              const profile = await fetchProfile(session.user.id, session.user.email);
+              const userData: User = profile || {
+                id: session.user.id,
+                name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'User',
+                email: session.user.email || '',
+                phone: session.user.user_metadata?.phone,
+                role: session.user.user_metadata?.role || 'customer',
+              };
+              if (!active) return;
+              setUser(userData);
+              try {
+                localStorage.setItem('epsr_user', JSON.stringify(userData));
+              } catch {}
+            }
+          }
+        } finally {
+          if (active) setLoading(false);
         }
-      } else {
-        setToken(null);
-        setUser(null);
-        localStorage.removeItem('epsr_token');
-        localStorage.removeItem('epsr_user');
+
+        const {
+          data: { subscription },
+        } = supabase.auth.onAuthStateChange(async (_event: string, session: SupabaseSession | null) => {
+          if (!active) return;
+          setSupabaseSession(session);
+          setSupabaseUser(session?.user ?? null);
+          if (session) {
+            setToken(session.access_token);
+            try {
+              localStorage.setItem('epsr_token', session.access_token);
+            } catch {}
+            if (session.user) {
+              const profile = await fetchProfile(session.user.id, session.user.email);
+              const userData: User = profile || {
+                id: session.user.id,
+                name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'User',
+                email: session.user.email || '',
+                phone: session.user.user_metadata?.phone,
+                role: session.user.user_metadata?.role || 'customer',
+              };
+              if (!active) return;
+              setUser(userData);
+              try {
+                localStorage.setItem('epsr_user', JSON.stringify(userData));
+              } catch {}
+            }
+          } else {
+            setToken(null);
+            setUser(null);
+            try {
+              localStorage.removeItem('epsr_token');
+              localStorage.removeItem('epsr_user');
+            } catch {}
+          }
+        });
+
+        unsubscribe = () => subscription.unsubscribe();
+      } catch (err) {
+        console.debug('Auth init notice:', err);
+        if (active) setLoading(false);
       }
-    });
+    };
+
+    void initAuth();
 
     return () => {
       active = false;
-      subscription.unsubscribe();
+      unsubscribe?.();
     };
   }, [fetchProfile]);
 
   const login = async (email: string, password: string) => {
+    if (!(await ensureSupabaseConfig())) {
+      throw new Error('Supabase server configuration is unavailable');
+    }
     const supabase = getSupabaseClient();
     const { data, error } = await supabase.auth.signInWithPassword({
       email: email.trim(),
@@ -177,6 +218,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const register = async (name: string, email: string, password: string, phone?: string) => {
+    if (!(await ensureSupabaseConfig())) {
+      throw new Error('Supabase server configuration is unavailable');
+    }
     const supabase = getSupabaseClient();
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
@@ -218,8 +262,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = async () => {
     try {
-      const supabase = getSupabaseClient();
-      await supabase.auth.signOut();
+      if (hasSupabaseConfig()) {
+        const supabase = getSupabaseClient();
+        await supabase.auth.signOut();
+      }
     } catch (e) {
       console.error('Supabase signOut error:', e);
     } finally {
@@ -227,8 +273,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setToken(null);
       setSupabaseUser(null);
       setSupabaseSession(null);
-      localStorage.removeItem('epsr_token');
-      localStorage.removeItem('epsr_user');
+      try {
+        localStorage.removeItem('epsr_token');
+        localStorage.removeItem('epsr_user');
+      } catch {}
     }
   };
 

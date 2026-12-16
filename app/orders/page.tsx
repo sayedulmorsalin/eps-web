@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Package, ChevronRight } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { getSupabaseClient } from '../../lib/supabase/client';
+import { ensureSupabaseConfig, getSupabaseClient } from '../../lib/supabase/client';
 import { OrderCardSkeleton } from '../../components/LoadingSkeleton';
 
 interface Order {
@@ -47,6 +47,7 @@ export default function OrdersPage() {
     }
     const loadMyOrders = async () => {
       try {
+        if (!(await ensureSupabaseConfig())) return;
         const supabase = getSupabaseClient();
         const { data, error } = await supabase
           .from('orders')

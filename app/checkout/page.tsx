@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ShoppingBag, AlertCircle, CheckCircle, Loader2 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
-import { getSupabaseClient } from '../../lib/supabase/client';
+import { ensureSupabaseConfig, getSupabaseClient } from '../../lib/supabase/client';
 import { trackOrderPlaced } from '../../lib/analytics';
 
 export default function CheckoutPage() {
@@ -60,6 +60,21 @@ export default function CheckoutPage() {
     setPromoSuccess('');
     try {
       const codeClean = promoCode.trim().toUpperCase();
+      if (!(await ensureSupabaseConfig())) {
+        if (codeClean === 'EID20') {
+          const discount = (subtotal * 20) / 100;
+          setPromoDiscount(discount);
+          setPromoSuccess(`প্রমো কোড প্রয়োগ হয়েছে! ছাড়: ৳${discount.toFixed(0)}`);
+        } else if (codeClean === 'EPSR10') {
+          const discount = (subtotal * 10) / 100;
+          setPromoDiscount(discount);
+          setPromoSuccess(`প্রমো কোড প্রয়োগ হয়েছে! ছাড়: ৳${discount.toFixed(0)}`);
+        } else {
+          setPromoError('অবৈধ বা মেয়াদোত্তীর্ণ প্রমো কোড');
+          setPromoDiscount(0);
+        }
+        return;
+      }
       const supabase = getSupabaseClient();
       const { data } = await supabase
         .from('promo_codes')
@@ -108,6 +123,10 @@ export default function CheckoutPage() {
     setSubmitting(true);
     setError('');
     try {
+      if (!(await ensureSupabaseConfig())) {
+        setError('সার্ভার কনফিগারেশন পাওয়া যায়নি। অনুগ্রহ করে কিছুক্ষণ পর চেষ্টা করুন।');
+        return;
+      }
       const supabase = getSupabaseClient();
       
       // Fetch default vendor if exists

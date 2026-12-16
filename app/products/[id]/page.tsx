@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../../../context/CartContext';
 import { useLanguage } from '../../../context/LanguageContext';
-import { getSupabaseClient } from '../../../lib/supabase/client';
+import { ensureSupabaseConfig, getSupabaseClient } from '../../../lib/supabase/client';
 import { trackProductView } from '../../../lib/analytics';
 import { Product } from '../../../components/ProductCard';
 import {
@@ -188,6 +188,12 @@ function ProductDetailContent() {
       }
 
       try {
+        if (!(await ensureSupabaseConfig())) {
+          if (active && MOCK_PRODUCTS[id]) {
+            setFetchedProduct(MOCK_PRODUCTS[id]);
+          }
+          return;
+        }
         const supabase = getSupabaseClient();
         const { data, error } = await supabase
           .from('products')
